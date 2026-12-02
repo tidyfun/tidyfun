@@ -10,7 +10,7 @@
   `R CMD check --as-cran` with `_R_CHECK_DEPENDS_ONLY_=true`: OK
   `pkgdown::build_site()`: OK
 * R-hub: linux, macos-arm64, windows (all R-devel): OK
-* win-builder: R-devel and R-release (TODO: confirm results before submission)
+* win-builder: R-devel and R-release 
 
 ## Release comments
 
