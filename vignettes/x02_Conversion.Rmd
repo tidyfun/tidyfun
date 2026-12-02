@@ -176,6 +176,8 @@ ALA::fev1 |>
   glimpse()
 ```
 
+All functions nested in one `tf_nest()` call share the argument given in `.arg`. If your functions were observed on *different* grids (e.g., a second variable with its own time column), nest each of them separately and join the results on the subject identifier -- see the examples in `?tf_nest`.
+
 ### ... in "wide" format
 
 In some cases functional data are stored in "wide" format, meaning that there are separate columns for each argument, and values are stored in these columns. In this case, `tf_gather` can be use to collapse across columns to produce a function for each subject.

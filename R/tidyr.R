@@ -186,10 +186,16 @@ tf_spread <- function(data, value, arg, sep = "_", interpolate = FALSE) {
 #' `tfd`-objects. All other variables are checked for constancy over `.id` and
 #' appended as well.
 #'
-#' `domain` and `evaluator` can be specified as lists or vectors
-#' if you are nesting multiple functional data columns with different properties.
-#' Because this interface captures evaluator names as text, supply the evaluator
-#' as a string rather than a bare function name.
+#' All columns selected in `...` are evaluated on the **same** grid: the one
+#' given by `.arg`. `domain` and `evaluator` are the only properties that can
+#' differ between them; supply them as lists or vectors (one entry per column)
+#' to do so. Because this interface captures evaluator names as text, supply the
+#' evaluator as a string rather than a bare function name.
+#'
+#' To nest functions that were observed on *different* grids, call `tf_nest()`
+#' once per grid and join the results on `.id` (see examples). This includes
+#' "padded" data where a second variable and its own `arg` column are repeated
+#' to fill up the rows of a finer grid.
 #'
 #' @param data a data frame
 #' @param ... A selection of columns. If empty, all variables except the
@@ -208,6 +214,26 @@ tf_spread <- function(data, value, arg, sep = "_", interpolate = FALSE) {
 #' @examples
 #' d <- dplyr::tibble(id = rep(1:3, each = 5), arg = rep(1:5, 3), value = rnorm(15))
 #' tf_nest(d, .id = id, .arg = arg)
+#'
+#' # two variables observed on different grids, in "padded" long format:
+#' # value_2 is observed on a coarser grid (time_2), and its rows are repeated
+#' # to fill up the rows of the finer grid of value_1 (time_1).
+#' d2 <- dplyr::tibble(
+#'   id = rep(1:2, each = 4),
+#'   time_1 = rep(0:3, 2),
+#'   value_1 = rnorm(8),
+#'   time_2 = rep(c(0, 0, 2, 2), 2),
+#'   value_2 = rep(rnorm(4), each = 2)
+#' )
+#' # nest each grid separately, then join on the id:
+#' f1 <- d2 |>
+#'   dplyr::select(id, arg = time_1, value_1) |>
+#'   tf_nest(value_1, .id = id, .arg = arg)
+#' f2 <- d2 |>
+#'   dplyr::select(id, arg = time_2, value_2) |>
+#'   dplyr::distinct() |> # undo the padding
+#'   tf_nest(value_2, .id = id, .arg = arg)
+#' dplyr::left_join(f1, f2, by = "id")
 tf_nest <- function(
   data,
   ...,
@@ -272,9 +298,27 @@ tf_nest <- function(
     summarise(across(everything(), \(x) !all(x == 1L))) |>
     select(where(isTRUE))
   if (ncol(not_constant) > 0) {
-    cli::cli_abort(
-      "Can't nest - columns {.val {names(not_constant)}} are not constant for all levels of {.arg id}"
+    grid_like <- find_second_grids(
+      data,
+      names(not_constant),
+      value_vars,
+      id_var
     )
+    cli::cli_abort(c(
+      "Can't nest - columns {.val {names(not_constant)}} are not constant for all levels of {.arg id}.",
+      i = if (length(grid_like)) {
+        paste(
+          "{.val {grid_like}} look{?s/} like {?a/} separate evaluation grid{?s}:",
+          "all columns in {.arg ...} share the grid given by {.arg .arg}."
+        )
+      },
+      i = if (length(grid_like)) {
+        paste(
+          "Nest each grid separately and join the results on {.arg .id},",
+          "see the examples in {.topic tidyfun::tf_nest}."
+        )
+      }
+    ))
   }
 
   # keep first line of every id-level:
@@ -297,6 +341,32 @@ tf_nest <- function(
     ret[[v]] <- tfd_list[[v]][id_index, ]
   }
   ret
+}
+
+# Which of the non-constant columns `candidates` look like a second `arg`-grid
+# of one of the `value_vars`? That is the case for "padded" data, where a
+# variable observed on a coarser grid is repeated to fill up the rows of the
+# finer grid: some value column is then constant within each (id, candidate)
+# combination, and these combinations occur more than once.
+find_second_grids <- function(data, candidates, value_vars, id_var) {
+  is_grid <- function(g) {
+    if (!is.numeric(data[[g]])) {
+      return(FALSE)
+    }
+    keys <- data[, c(id_var, g)]
+    if (!anyDuplicated(keys)) {
+      return(FALSE)
+    }
+    any(map_lgl(value_vars, \(v) {
+      n_per_key <- data |>
+        summarise(
+          n = n_distinct(.data[[v]]),
+          .by = all_of(c(id_var, g))
+        )
+      all(n_per_key$n == 1L)
+    }))
+  }
+  candidates[map_lgl(candidates, is_grid)]
 }
 
 #-------------------------------------------------------------------------------

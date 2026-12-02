@@ -3,6 +3,10 @@
 * Fixed `tf_ggplot()` for S7 >= 1.0.0: aesthetic mappings are now rebuilt with
   `aes()` instead of re-classing subsets of S7 mapping objects, which ggplot2
   rejected with "`mapping` must be created by `aes()`".
+* `tf_nest()` docs now state that all nested columns share the `.arg` grid and
+  show how to nest functions observed on different grids (nest each, then
+  join). The "not constant" error now points to this pattern when a varying
+  column looks like a second grid of "padded" long data (#219).
 * Vignette figures are larger and more legible. On the pkgdown website they
   are rendered at high resolution; in the package tarball they are smaller and
   compressed with `pngquant` (when available at build time) to keep the

@@ -107,6 +107,53 @@ test_that("tf_nest works", {
   expect_identical(tf_nest(data, value.x:value.y)$g, g)
   data <- bind_cols(data, f = rep(rnorm(nrow(data))))
   expect_error(tf_nest(data, value.x:value.y), "Can't nest")
+  # a random non-constant covariate is not mistaken for a second grid:
+  expect_no_match(
+    conditionMessage(tryCatch(
+      tf_nest(data, value.x:value.y),
+      error = identity
+    )),
+    "separate evaluation grid"
+  )
+})
+
+# tidyfun#219
+test_that("tf_nest points to nest-and-join for padded data on two grids", {
+  set.seed(219)
+  d <- dplyr::tibble(
+    id = rep(1:3, each = 4),
+    time_1 = rep(0:3, 3),
+    value_1 = rnorm(12),
+    time_2 = rep(c(0, 0, 2, 2), 3),
+    value_2 = rep(rnorm(6), each = 2)
+  )
+  err <- tryCatch(
+    tf_nest(d, value_1, value_2, .id = id, .arg = time_1),
+    error = identity
+  )
+  expect_s3_class(err, "error")
+  expect_match(conditionMessage(err), "Can't nest")
+  expect_match(conditionMessage(err), "time_2")
+  expect_match(conditionMessage(err), "separate evaluation grid")
+  expect_match(conditionMessage(err), "join")
+
+  # the documented pattern works and recovers both grids:
+  f1 <- d |>
+    dplyr::select(id, arg = time_1, value_1) |>
+    tf_nest(value_1, .id = id, .arg = arg)
+  f2 <- d |>
+    dplyr::select(id, arg = time_2, value_2) |>
+    dplyr::distinct() |>
+    tf_nest(value_2, .id = id, .arg = arg)
+  res <- dplyr::left_join(f1, f2, by = "id")
+  expect_identical(nrow(res), 3L)
+  expect_identical(tf_arg(res$value_1), 0:3)
+  expect_equal(tf_arg(res$value_2), c(0, 2))
+  expect_equal(
+    tf_evaluations(res$value_2)[[1]],
+    d$value_2[c(1, 3)],
+    ignore_attr = TRUE
+  )
 })
 
 # weird scoping problem going on -- fixed by assigning
