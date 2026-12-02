@@ -9,6 +9,12 @@
   re-classing subsets of S7 mapping objects, which ggplot2 rejected with
   “`mapping` must be created by
   [`aes()`](https://ggplot2.tidyverse.org/reference/aes.html)”.
+- [`tf_nest()`](https://tidyfun.github.io/tidyfun/reference/tf_nest.md)
+  docs now state that all nested columns share the `.arg` grid and show
+  how to nest functions observed on different grids (nest each, then
+  join). The “not constant” error now points to this pattern when a
+  varying column looks like a second grid of “padded” long data
+  ([\#219](https://github.com/tidyfun/tidyfun/issues/219)).
 - Vignette figures are larger and more legible. On the pkgdown website
   they are rendered at high resolution; in the package tarball they are
   smaller and compressed with `pngquant` (when available at build time)

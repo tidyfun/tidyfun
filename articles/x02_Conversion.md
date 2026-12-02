@@ -293,6 +293,14 @@ ALA::fev1 |>
   glimpse()
 ```
 
+All functions nested in one
+[`tf_nest()`](https://tidyfun.github.io/tidyfun/reference/tf_nest.md)
+call share the argument given in `.arg`. If your functions were observed
+on *different* grids (e.g., a second variable with its own time column),
+nest each of them separately and join the results on the subject
+identifier – see the examples in
+[`?tf_nest`](https://tidyfun.github.io/tidyfun/reference/tf_nest.md).
+
 #### … in “wide” format
 
 In some cases functional data are stored in “wide” format, meaning that

@@ -127,10 +127,18 @@ of the observed functions. Defaults to "arg".</p></dd>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p><code>domain</code> and <code>evaluator</code> can be specified as lists or vectors
-if you are nesting multiple functional data columns with different properties.
-Because this interface captures evaluator names as text, supply the evaluator
-as a string rather than a bare function name.</p>
+    <p>All columns selected in <code>...</code> are evaluated on the <strong>same</strong> grid: the one
+given by <code>.arg</code>. <code>domain</code> and <code>evaluator</code> are the only properties that can
+differ between them. To set them per column, supply <code>evaluator</code> as a
+character vector and <code>domain</code> as a list of length-2 numeric vectors, each
+with one entry per column (e.g. <code>domain = list(c(0, 1), c(0, 10))</code>); a
+single <code>domain</code> vector is used for all columns. Because this interface
+captures evaluator names as text, supply the evaluator as a string rather
+than a bare function name.</p>
+<p>To nest functions that were observed on <em>different</em> grids, call <code>tf_nest()</code>
+once per grid and join the results on <code>.id</code> (see examples). This includes
+"padded" data where a second variable and its own <code>arg</code> column are repeated
+to fill up the rows of a finer grid.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -152,6 +160,31 @@ as a string rather than a bare function name.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>     1     ▄▂▁█▇</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span>     2     ▄▄▃█▅</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span>     3     ▃▂▅▆█</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># two variables observed on different grids, in "padded" long format:</span></span></span>
+<span class="r-in"><span><span class="co"># value_2 is observed on a coarser grid (time_2), and its rows are repeated</span></span></span>
+<span class="r-in"><span><span class="co"># to fill up the rows of the finer grid of value_1 (time_1).</span></span></span>
+<span class="r-in"><span><span class="va">d2</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>  id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span>, each <span class="op">=</span> <span class="fl">4</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  time_1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">0</span><span class="op">:</span><span class="fl">3</span>, <span class="fl">2</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  value_1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">8</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  time_2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  value_2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">4</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># nest each grid separately, then join on the id:</span></span></span>
+<span class="r-in"><span><span class="va">f1</span> <span class="op">&lt;-</span> <span class="va">d2</span> <span class="op">|&gt;</span></span></span>
+<span class="r-in"><span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">id</span>, arg <span class="op">=</span> <span class="va">time_1</span>, <span class="va">value_1</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
+<span class="r-in"><span>  <span class="fu">tf_nest</span><span class="op">(</span><span class="va">value_1</span>, .id <span class="op">=</span> <span class="va">id</span>, .arg <span class="op">=</span> <span class="va">arg</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">f2</span> <span class="op">&lt;-</span> <span class="va">d2</span> <span class="op">|&gt;</span></span></span>
+<span class="r-in"><span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">id</span>, arg <span class="op">=</span> <span class="va">time_2</span>, <span class="va">value_2</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
+<span class="r-in"><span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html" class="external-link">distinct</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="co"># undo the padding</span></span></span>
+<span class="r-in"><span>  <span class="fu">tf_nest</span><span class="op">(</span><span class="va">value_2</span>, .id <span class="op">=</span> <span class="va">id</span>, .arg <span class="op">=</span> <span class="va">arg</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="va">f1</span>, <span class="va">f2</span>, by <span class="op">=</span> <span class="st">"id"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 2 × 3</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      id   value_1   value_2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;tfd_reg&gt;</span> <span style="color: #949494; font-style: italic;">&lt;tfd_reg&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>     1      ▃▁▁█        ▁▇</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span>     2      ▄▃█▂        ▅█</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

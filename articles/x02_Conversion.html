@@ -343,6 +343,11 @@ and <code>height</code>.</p>
 <span>  <span class="fu">ungroup</span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/tf_nest.html">tf_nest</a></span><span class="op">(</span><span class="va">logFEV1</span>, <span class="va">height</span>, .arg <span class="op">=</span> <span class="va">age</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">glimpse</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p>All functions nested in one <code><a href="../reference/tf_nest.html">tf_nest()</a></code> call share the
+argument given in <code>.arg</code>. If your functions were observed on
+<em>different</em> grids (e.g., a second variable with its own time
+column), nest each of them separately and join the results on the
+subject identifier – see the examples in <code><a href="../reference/tf_nest.html">?tf_nest</a></code>.</p>
 </div>
 <div class="section level4">
 <h4 id="in-wide-format">… in “wide” format<a class="anchor" aria-label="anchor" href="#in-wide-format"></a>
