@@ -851,7 +851,7 @@ inv_warp_lm2 <- tf_inv_warps(reg_lm2)
 ``` r
 
 layout(t(matrix(1:12, 4, 3)))
-par(cex.main = 0.8)
+par(cex.main = 1)
 plot.new()
 plot(inv_warp_aff, main = "Affine Inverse Warps", ylab = "",
      points = FALSE, col = alpha_palette, lwd = 1.5)
@@ -976,7 +976,7 @@ summary(reg_cc_pen)
 ``` r
 
 layout(t(matrix(1:12, 4, 3)))
-par(cex.main = 0.8)
+par(cex.main = 1)
 plot.new()
 plot(inv_warp_srvf, main = "SRVF Inverse Warps", ylab = "",
      points = FALSE, col = alpha_palette, lwd = 1.5)
@@ -1069,7 +1069,7 @@ reg_brks <- range(c(tf_evaluations(reg_raw), tf_evaluations(reg_smooth))) |>
   (\(x) seq(x[1], x[2], l = 13))()
 
 layout(t(matrix(1:8, 4, 2)))
-par(cex.main = 0.8)
+par(cex.main = 1)
 
 plot(growth$raw_vel, main = "Raw Velocity (finite diff.)",
      xlab = "Age [years]", ylab = "cm/year", lwd = 0.8, ylim = c(0, 30))
@@ -1119,7 +1119,7 @@ reg_raw_pen <- tf_aligned(reg_raw_pen_obj)
 ``` r
 
 layout(t(matrix(1:4, 4, 1)))
-par(cex.main = 0.8)
+par(cex.main = 1)
 plot(growth$raw_vel, main = "Raw Velocity",
      xlab = "Age [years]", ylab = "cm/year", lwd = 0.8)
 plot(inv_warp_raw_pen, points = FALSE,

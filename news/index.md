@@ -9,8 +9,11 @@
   re-classing subsets of S7 mapping objects, which ggplot2 rejected with
   “`mapping` must be created by
   [`aes()`](https://ggplot2.tidyverse.org/reference/aes.html)”.
-- Vignette figures are compressed with `pngquant` (when available at
-  build time), roughly halving the size of the source package.
+- Vignette figures are larger and more legible. On the pkgdown website
+  they are rendered at high resolution; in the package tarball they are
+  smaller and compressed with `pngquant` (when available at build time)
+  to keep the package small. All vignettes share their figure settings
+  via `vignettes/figure-setup.R`.
 - Package logo is now `man/figures/logo.png` (animated PNG) instead of
   `logo.gif`, so it is picked up by dynamic HTML help and
   [`tools::pkg2HTML()`](https://rdrr.io/r/tools/pkg2HTML.html) refmans.

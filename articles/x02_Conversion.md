@@ -142,11 +142,13 @@ A plot containing both functional observations is shown below.
 
 temp_panel <- canada |>
   tf_ggplot(aes(tf = temp, color = region)) +
-  geom_line()
+  geom_line() +
+  guides(color = guide_legend(nrow = 2))
 
 precip_panel <- canada |>
   tf_ggplot(aes(tf = precipl10, color = region)) +
-  geom_line()
+  geom_line() +
+  guides(color = guide_legend(nrow = 2))
 
 gridExtra::grid.arrange(temp_panel, precip_panel, nrow = 1)
 ```

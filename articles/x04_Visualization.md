@@ -474,7 +474,8 @@ data, is below.
 
 chf_df |>
   filter(day %in% c("Mon", "Sun")) |>
-  gglasagna(activity)
+  gglasagna(activity) +
+  theme(axis.text.y = element_blank()) # too many rows to label
 ```
 
 ![](x04_Visualization_files/figure-html/unnamed-chunk-11-1.png)
@@ -490,7 +491,7 @@ dti_df |>
     order = tf_integrate(cca, definite = TRUE), #order by area under the curve
     arg = seq(0, 1, length.out = 101)
   ) +
-  theme(axis.text.y = element_text(size = 6)) +
+  theme(axis.text.y = element_blank()) + # too many rows to label
   facet_wrap(~ case:sex, ncol = 2, scales = "free")
 ```
 

@@ -264,7 +264,7 @@ glimpse(like_to_move_it_move_it)
 ## $ activity   <tfd_reg> ▂▄▆▅▆▅▄▃, ▁▁▅▆▅▄▄▁, ▂▂▄▅▅▄▄▃, ▂▁▃▅▅▄▅▄, ▃▁▃▄▅▅▄▅, ▃▁▁▄▅▄▄▄…
 
 like_to_move_it_move_it |>
-  tf_ggplot(aes(tf = activity, colour = id)) +
+  tf_ggplot(aes(tf = activity, colour = factor(id))) +
   geom_line()
 ```
 

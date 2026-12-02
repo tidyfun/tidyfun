@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Curve Registration: Practical Guide and Pitfalls</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/tidyfun/tidyfun/blob/v0.2.1/vignettes/x06_Registration.Rmd" class="external-link"><code>vignettes/x06_Registration.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/tidyfun/tidyfun/blob/main/vignettes/x06_Registration.Rmd" class="external-link"><code>vignettes/x06_Registration.Rmd</code></a></small>
       <div class="d-none name"><code>x06_Registration.Rmd</code></div>
     </div>
 
@@ -268,7 +268,7 @@ template to produce shifted/deformed curves. Note that this shows the
 observed curve from the template. In practice, registration works in the
 <em>inverse</em> direction – estimating <span class="math inline">\(h_i^{-1}\)</span> to map an observed curve back to
 system time (i.e., to <em>align</em> it to a template).</p>
-<p><img src="x06_Registration_files/figure-html/warp-illustration-1.png"><!-- --></p>
+<p><img src="x06_Registration_files/figure-html/warp-illustration-1.png" class="r-plt" alt="" width="100%"></p>
 <ul>
 <li>Note that the affine shift warp is NOT domain-preserving (it shrinks
 the domain down to [0.1, 0.9]), while the smooth and wiggly elastic
@@ -336,7 +336,7 @@ transparent:</p>
 <span><span class="va">pinch_inv_warp_shift</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tidyfun.github.io/tf/reference/tf_registration.html" class="external-link">tf_inv_warps</a></span><span class="op">(</span><span class="va">reg_shift</span><span class="op">)</span></span>
 <span><span class="va">pinch_small_reg</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tidyfun.github.io/tf/reference/tf_registration.html" class="external-link">tf_aligned</a></span><span class="op">(</span><span class="va">reg_shift</span><span class="op">)</span></span>
 <span><span class="va">pinch_template_shift</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tidyfun.github.io/tf/reference/tf_registration.html" class="external-link">tf_template</a></span><span class="op">(</span><span class="va">reg_shift</span><span class="op">)</span></span></code></pre></div>
-<p><img src="x06_Registration_files/figure-html/quickstart-plot-1.png"><!-- --></p>
+<p><img src="x06_Registration_files/figure-html/quickstart-plot-1.png" class="r-plt" alt="" width="100%"></p>
 <p>Quick success checks:</p>
 <ul>
 <li>The template is plausible for the population you are aligning.</li>
@@ -668,7 +668,7 @@ modified band depth (MBD, see <code><a href="https://tidyfun.github.io/tf/refere
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://tidyfun.github.io/tf/reference/tf_registration.html" class="external-link">tf_aligned</a></span><span class="op">(</span><span class="va">reg_median</span><span class="op">)</span>, col <span class="op">=</span> <span class="va">alpha_palette</span>, lwd <span class="op">=</span> <span class="fl">1.5</span>, points <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>     main <span class="op">=</span> <span class="st">"Aligned to MBD median"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/lines.html" class="external-link">lines</a></span><span class="op">(</span><span class="va">bumps_median</span>, lwd <span class="op">=</span> <span class="fl">3</span>, lty <span class="op">=</span> <span class="fl">2</span>, col <span class="op">=</span> <span class="st">"red3"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="x06_Registration_files/figure-html/template-choice-1.png"><!-- --></p>
+<p><img src="x06_Registration_files/figure-html/template-choice-1.png" class="r-plt" alt="" width="100%"></p>
 <p>The pointwise mean (top row, dashed) is smeared and not
 representative of any individual curve’s shape. Registration toward it
 produces poor alignment. The MBD median (bottom row, dashed red) is the
@@ -771,7 +771,7 @@ domain is lost per curve after alignment – relevant only for affine
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># plot() provides a 3-panel diagnostic:</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">reg_aff</span><span class="op">)</span></span></code></pre></div>
-<p><img src="x06_Registration_files/figure-html/diagnostics-plot-1.png"><!-- --></p>
+<p><img src="x06_Registration_files/figure-html/diagnostics-plot-1.png" class="r-plt" alt="" width="100%"></p>
 <p>Check that (1) the template (dashed) looks representative of the
 original curve shapes, (2) inverse warping functions are not too far
 from the identity and have no extremely flat or steep segments, and (3)
@@ -854,7 +854,7 @@ aligned curves show better feature alignment to the template.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://tidyfun.github.io/tf/reference/tf_registration.html" class="external-link">tf_aligned</a></span><span class="op">(</span><span class="va">reg_srvf</span><span class="op">)</span>, main <span class="op">=</span> <span class="st">"SRVF Aligned"</span>,</span>
 <span>     col <span class="op">=</span> <span class="va">alpha_palette</span>, lwd <span class="op">=</span> <span class="fl">1.5</span>, points <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/lines.html" class="external-link">lines</a></span><span class="op">(</span><span class="fu"><a href="https://tidyfun.github.io/tf/reference/tf_registration.html" class="external-link">tf_template</a></span><span class="op">(</span><span class="va">reg_srvf</span><span class="op">)</span>, lwd <span class="op">=</span> <span class="fl">2</span>, lty <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
-<p><img src="x06_Registration_files/figure-html/diagnostics-optional-srvf-plot-1.png"><!-- --></p>
+<p><img src="x06_Registration_files/figure-html/diagnostics-optional-srvf-plot-1.png" class="r-plt" alt="" width="100%"></p>
 <p>If different methods disagree strongly and diagnostics are unstable,
 treat conclusions as low confidence until you resolve data
 representation and model-choice sensitivity.</p>
@@ -1146,7 +1146,7 @@ knowledge.</li>
 <span><span class="va">inv_warp_lm2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tidyfun.github.io/tf/reference/tf_registration.html" class="external-link">tf_inv_warps</a></span><span class="op">(</span><span class="va">reg_lm2</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/layout.html" class="external-link">layout</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">12</span>, <span class="fl">4</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>cex.main <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>cex.main <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/frame.html" class="external-link">plot.new</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">inv_warp_aff</span>, main <span class="op">=</span> <span class="st">"Affine Inverse Warps"</span>, ylab <span class="op">=</span> <span class="st">""</span>,</span>
 <span>     points <span class="op">=</span> <span class="cn">FALSE</span>, col <span class="op">=</span> <span class="va">alpha_palette</span>, lwd <span class="op">=</span> <span class="fl">1.5</span><span class="op">)</span></span>
@@ -1170,7 +1170,7 @@ knowledge.</li>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/abline.html" class="external-link">abline</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, lty <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://tidyfun.github.io/tf/reference/tf_registration.html" class="external-link">tf_aligned</a></span><span class="op">(</span><span class="va">reg_lm2</span><span class="op">)</span>, main <span class="op">=</span> <span class="st">"Landmark Registered\n (Start + Peak + End)"</span>, col <span class="op">=</span> <span class="va">alpha_palette</span>, lwd <span class="op">=</span> <span class="fl">1.5</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://tidyfun.github.io/tf/reference/tf_registration.html" class="external-link">tf_aligned</a></span><span class="op">(</span><span class="va">reg_lm2</span><span class="op">)</span>, main <span class="op">=</span> <span class="st">"Landmark Registered\n (Start + Peak + End)"</span>, type <span class="op">=</span> <span class="st">"lasagna"</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/palettes.html" class="external-link">hcl.colors</a></span><span class="op">(</span><span class="fl">12</span>, rev <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="x06_Registration_files/figure-html/pinch-compare-plot-1.png"><!-- --></p>
+<p><img src="x06_Registration_files/figure-html/pinch-compare-plot-1.png" class="r-plt" alt="" width="100%"></p>
 <p>Note that affine registration with <code>shift+scale</code> warps
 produces some boundary <code>NA</code>s because the warps are not
 domain-preserving, but it does a good job aligning the peaks. Landmark
@@ -1261,7 +1261,7 @@ quantitative diagnostics:</p>
 <span><span class="co">#&gt; 1.653 1.656 1.689 1.774 1.830 1.854 1.876</span></span></code></pre></div>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/layout.html" class="external-link">layout</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">12</span>, <span class="fl">4</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>cex.main <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>cex.main <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/frame.html" class="external-link">plot.new</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">inv_warp_srvf</span>, main <span class="op">=</span> <span class="st">"SRVF Inverse Warps"</span>, ylab <span class="op">=</span> <span class="st">""</span>,</span>
 <span>     points <span class="op">=</span> <span class="cn">FALSE</span>, col <span class="op">=</span> <span class="va">alpha_palette</span>, lwd <span class="op">=</span> <span class="fl">1.5</span><span class="op">)</span></span>
@@ -1289,7 +1289,7 @@ quantitative diagnostics:</p>
 <span>     col <span class="op">=</span> <span class="va">alpha_palette</span>, lwd <span class="op">=</span> <span class="fl">1.5</span>, points <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://tidyfun.github.io/tf/reference/tf_registration.html" class="external-link">tf_aligned</a></span><span class="op">(</span><span class="va">reg_cc_pen</span><span class="op">)</span>, main <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html" class="external-link">expression</a></span><span class="op">(</span><span class="st">"CC Registered ("</span> <span class="op">*</span> <span class="va">lambda</span> <span class="op">*</span> <span class="st">" = 1e-4)"</span><span class="op">)</span>,</span>
 <span>     type <span class="op">=</span> <span class="st">"lasagna"</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/palettes.html" class="external-link">hcl.colors</a></span><span class="op">(</span><span class="fl">12</span>, rev <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="x06_Registration_files/figure-html/pinch-compare-srvf-cc-plot-1.png"><!-- --></p>
+<p><img src="x06_Registration_files/figure-html/pinch-compare-srvf-cc-plot-1.png" class="r-plt" alt="" width="100%"></p>
 </div>
 <div class="section level3">
 <h3 id="growth-data-deeper-real-data-workflow">Growth Data: Deeper Real-data Workflow<a class="anchor" aria-label="anchor" href="#growth-data-deeper-real-data-workflow"></a>
@@ -1348,7 +1348,7 @@ results.</p>
 <span>  <span class="op">(</span>\<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="va">x</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="va">x</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, l <span class="op">=</span> <span class="fl">13</span><span class="op">)</span><span class="op">)</span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/layout.html" class="external-link">layout</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">8</span>, <span class="fl">4</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>cex.main <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>cex.main <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">growth</span><span class="op">$</span><span class="va">raw_vel</span>, main <span class="op">=</span> <span class="st">"Raw Velocity (finite diff.)"</span>,</span>
 <span>     xlab <span class="op">=</span> <span class="st">"Age [years]"</span>, ylab <span class="op">=</span> <span class="st">"cm/year"</span>, lwd <span class="op">=</span> <span class="fl">0.8</span>, ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">30</span><span class="op">)</span><span class="op">)</span></span>
@@ -1369,7 +1369,7 @@ results.</p>
 <span>     xlab <span class="op">=</span> <span class="st">"Registered Age [years]"</span>, ylab <span class="op">=</span> <span class="st">"cm/year"</span>, lwd <span class="op">=</span> <span class="fl">0.8</span>, ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">30</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">reg_smooth</span>, main <span class="op">=</span> <span class="st">"SRVF Registered (smooth)"</span>,</span>
 <span>     type <span class="op">=</span> <span class="st">"lasagna"</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/palettes.html" class="external-link">hcl.colors</a></span><span class="op">(</span><span class="fl">12</span>, rev <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, breaks <span class="op">=</span> <span class="va">reg_brks</span><span class="op">)</span></span></code></pre></div>
-<p><img src="x06_Registration_files/figure-html/growth-raw-vs-smooth-plot-1.png"><!-- --></p>
+<p><img src="x06_Registration_files/figure-html/growth-raw-vs-smooth-plot-1.png" class="r-plt" alt="" width="100%"></p>
 <p>The top row shows extreme, biologically implausible warps
 (i.e. mapping chronological ages 5-8 to “registered” ages &lt; 2) with
 local wiggles that are more likely to reflect noise in the raw velocity
@@ -1392,7 +1392,7 @@ smoother and more subtle warps.</p>
 <span><span class="va">reg_raw_pen</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tidyfun.github.io/tf/reference/tf_registration.html" class="external-link">tf_aligned</a></span><span class="op">(</span><span class="va">reg_raw_pen_obj</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/layout.html" class="external-link">layout</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span>, <span class="fl">4</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>cex.main <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>cex.main <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">growth</span><span class="op">$</span><span class="va">raw_vel</span>, main <span class="op">=</span> <span class="st">"Raw Velocity"</span>,</span>
 <span>     xlab <span class="op">=</span> <span class="st">"Age [years]"</span>, ylab <span class="op">=</span> <span class="st">"cm/year"</span>, lwd <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">inv_warp_raw_pen</span>, points <span class="op">=</span> <span class="cn">FALSE</span>,</span>
@@ -1404,7 +1404,7 @@ smoother and more subtle warps.</p>
 <span>     xlab <span class="op">=</span> <span class="st">"Registered Age [years]"</span>, ylab <span class="op">=</span> <span class="st">"cm/year"</span>, lwd <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">reg_raw_pen</span>, main <span class="op">=</span> <span class="st">"Penalized Registered (raw)"</span>,</span>
 <span>     type <span class="op">=</span> <span class="st">"lasagna"</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/palettes.html" class="external-link">hcl.colors</a></span><span class="op">(</span><span class="fl">12</span>, rev <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, breaks <span class="op">=</span> <span class="va">reg_brks</span><span class="op">)</span></span></code></pre></div>
-<p><img src="x06_Registration_files/figure-html/growth-penalization-plot-1.png"><!-- --></p>
+<p><img src="x06_Registration_files/figure-html/growth-penalization-plot-1.png" class="r-plt" alt="" width="100%"></p>
 <p>Penalization smooths out the worst warp artifacts, and the result
 here looks more reasonable than the result for the (oversmoothed)
 <code>tfb</code>-inputs above. That said, in most cases the best
@@ -1459,7 +1459,7 @@ curve.</p>
 <span>     xlab <span class="op">=</span> <span class="st">"Registered Age [years]"</span>, ylab <span class="op">=</span> <span class="st">"cm/year"</span>, lwd <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">reg_lm</span>, main <span class="op">=</span> <span class="st">"Landmark Registered"</span>,</span>
 <span>     type <span class="op">=</span> <span class="st">"lasagna"</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/palettes.html" class="external-link">hcl.colors</a></span><span class="op">(</span><span class="fl">12</span>, rev <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, breaks <span class="op">=</span> <span class="va">reg_brks</span><span class="op">)</span></span></code></pre></div>
-<p><img src="x06_Registration_files/figure-html/growth-landmarks-plot-1.png"><!-- --></p>
+<p><img src="x06_Registration_files/figure-html/growth-landmarks-plot-1.png" class="r-plt" alt="" width="100%"></p>
 <p>The piecewise linear warps align the pubertal peaks well, with the
 pubertal trough and infant growth landmarks anchoring the earlier
 phases. Compared to SRVF, the warps are simpler and fully interpretable
