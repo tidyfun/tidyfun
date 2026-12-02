@@ -14,19 +14,9 @@ vignette: >
 ```{r setup, include = FALSE}
 knitr::opts_chunk$set(
   collapse = TRUE,
-  comment = "##",
-  fig.width = 6,
-  fig.height = 4,
-  dpi = 72,
-  fig.retina = 1,
-  out.width = "90%"
+  comment = "##"
 )
-
-# shrink embedded PNGs (256-colour quantization) when pngquant is available
-if (nzchar(Sys.which("pngquant"))) {
-  knitr::knit_hooks$set(pngquant = knitr::hook_pngquant)
-  knitr::opts_chunk$set(pngquant = "--speed=1 --quality=70-95")
-}
+source("figure-setup.R")
 
 library(tidyverse)
 library(viridisLite)
@@ -119,11 +109,13 @@ A plot containing both functional observations is shown below.
 ```{r}
 temp_panel <- canada |>
   tf_ggplot(aes(tf = temp, color = region)) +
-  geom_line()
+  geom_line() +
+  guides(color = guide_legend(nrow = 2))
 
 precip_panel <- canada |>
   tf_ggplot(aes(tf = precipl10, color = region)) +
-  geom_line()
+  geom_line() +
+  guides(color = guide_legend(nrow = 2))
 
 gridExtra::grid.arrange(temp_panel, precip_panel, nrow = 1)
 ```

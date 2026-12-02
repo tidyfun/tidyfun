@@ -14,19 +14,9 @@ vignette: >
 ```{r setup, include = FALSE}
 knitr::opts_chunk$set(
   collapse = TRUE,
-  comment = "##",
-  fig.width = 6,
-  fig.height = 4,
-  dpi = 72,
-  fig.retina = 1,
-  out.width = "90%"
+  comment = "##"
 )
-
-# shrink embedded PNGs (256-colour quantization) when pngquant is available
-if (nzchar(Sys.which("pngquant"))) {
-  knitr::knit_hooks$set(pngquant = knitr::hook_pngquant)
-  knitr::opts_chunk$set(pngquant = "--speed=1 --quality=70-95")
-}
+source("figure-setup.R")
 
 library(tidyverse)
 library(viridisLite)
@@ -308,7 +298,8 @@ In **`tidyfun`**, lasagna plots are implemented through `gglasagna` (as well as 
 ```{r}
 chf_df |>
   filter(day %in% c("Mon", "Sun")) |>
-  gglasagna(activity)
+  gglasagna(activity) +
+  theme(axis.text.y = element_blank()) # too many rows to label
 ```
 
 A somewhat more involved example, demonstrating the `order` argument and taking advantage of facets, is next. 
@@ -320,7 +311,7 @@ dti_df |>
     order = tf_integrate(cca, definite = TRUE), #order by area under the curve
     arg = seq(0, 1, length.out = 101)
   ) +
-  theme(axis.text.y = element_text(size = 6)) +
+  theme(axis.text.y = element_blank()) + # too many rows to label
   facet_wrap(~ case:sex, ncol = 2, scales = "free")
 ```
 

@@ -14,13 +14,9 @@ vignette: >
 ```{r setup, include = FALSE}
 knitr::opts_chunk$set(
   collapse = TRUE,
-  comment = "##",
-  fig.width = 6,
-  fig.height = 4,
-  dpi = 72,
-  fig.retina = 1,
-  out.width = "90%"
+  comment = "##"
 )
+source("figure-setup.R")
 
 library(tidyverse)
 library(viridisLite)

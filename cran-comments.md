@@ -21,7 +21,7 @@ are now always rebuilt via `aes()`. Also includes small new plotting features
 (phase-plane plots, colour-by-argument trajectories).
 
 Vignette figures are now quantized to 256 colours with pngquant at build
-time, which shrinks the source tarball from 6.9 MB to 3.7 MB.
+time, which shrinks the source tarball from 6.9 MB to 4.5 MB.
 
 ## Reverse dependencies
 
