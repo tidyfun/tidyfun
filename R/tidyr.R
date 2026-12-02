@@ -188,9 +188,12 @@ tf_spread <- function(data, value, arg, sep = "_", interpolate = FALSE) {
 #'
 #' All columns selected in `...` are evaluated on the **same** grid: the one
 #' given by `.arg`. `domain` and `evaluator` are the only properties that can
-#' differ between them; supply them as lists or vectors (one entry per column)
-#' to do so. Because this interface captures evaluator names as text, supply the
-#' evaluator as a string rather than a bare function name.
+#' differ between them. To set them per column, supply `evaluator` as a
+#' character vector and `domain` as a list of length-2 numeric vectors, each
+#' with one entry per column (e.g. `domain = list(c(0, 1), c(0, 10))`); a
+#' single `domain` vector is used for all columns. Because this interface
+#' captures evaluator names as text, supply the evaluator as a string rather
+#' than a bare function name.
 #'
 #' To nest functions that were observed on *different* grids, call `tf_nest()`
 #' once per grid and join the results on `.id` (see examples). This includes
@@ -359,10 +362,8 @@ find_second_grids <- function(data, candidates, value_vars, id_var) {
     }
     any(map_lgl(value_vars, \(v) {
       n_per_key <- data |>
-        summarise(
-          n = n_distinct(.data[[v]]),
-          .by = all_of(c(id_var, g))
-        )
+        group_by(across(all_of(c(id_var, g)))) |>
+        summarise(n = n_distinct(.data[[v]]), .groups = "drop")
       all(n_per_key$n == 1L)
     }))
   }

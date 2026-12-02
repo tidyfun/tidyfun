@@ -45,9 +45,12 @@ appended as well.
 \details{
 All columns selected in \code{...} are evaluated on the \strong{same} grid: the one
 given by \code{.arg}. \code{domain} and \code{evaluator} are the only properties that can
-differ between them; supply them as lists or vectors (one entry per column)
-to do so. Because this interface captures evaluator names as text, supply the
-evaluator as a string rather than a bare function name.
+differ between them. To set them per column, supply \code{evaluator} as a
+character vector and \code{domain} as a list of length-2 numeric vectors, each
+with one entry per column (e.g. \code{domain = list(c(0, 1), c(0, 10))}); a
+single \code{domain} vector is used for all columns. Because this interface
+captures evaluator names as text, supply the evaluator as a string rather
+than a bare function name.
 
 To nest functions that were observed on \emph{different} grids, call \code{tf_nest()}
 once per grid and join the results on \code{.id} (see examples). This includes
