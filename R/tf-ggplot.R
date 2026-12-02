@@ -175,12 +175,10 @@ parse_tf_aesthetics <- function(mapping, data = NULL) {
   scalar_tf_aes <- mapping[is_scalar_tf_aes]
   regular_aes <- mapping[!is_direct_tf_aes & !is_scalar_tf_aes]
 
-  # Convert regular_aes back to aes object if not empty
-  if (length(regular_aes) > 0) {
-    class(regular_aes) <- "uneval"
-  } else {
-    regular_aes <- aes()
-  }
+  # Rebuild a proper aes() mapping: subsetting an S7 mapping keeps its
+  # `S7_class` attribute, so relabelling the class as "uneval" yields an object
+  # that S7 >= 1.0.0 treats as S7 and ggplot2 then rejects as a mapping.
+  regular_aes <- aes(!!!unclass(regular_aes))
 
   return(list(
     tf_aes = tf_aes,
@@ -535,8 +533,7 @@ combine_layer_mappings <- function(
   } else {
     layer_mapping
   }
-  class(combined) <- "uneval"
-  combined
+  aes(!!!unclass(combined))
 }
 
 build_raw_tf_layer_data <- function(
