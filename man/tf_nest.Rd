@@ -43,14 +43,43 @@ define the values of the functions at those points into a (much shorter) table c
 appended as well.
 }
 \details{
-\code{domain} and \code{evaluator} can be specified as lists or vectors
-if you are nesting multiple functional data columns with different properties.
-Because this interface captures evaluator names as text, supply the evaluator
-as a string rather than a bare function name.
+All columns selected in \code{...} are evaluated on the \strong{same} grid: the one
+given by \code{.arg}. \code{domain} and \code{evaluator} are the only properties that can
+differ between them. To set them per column, supply \code{evaluator} as a
+character vector and \code{domain} as a list of length-2 numeric vectors, each
+with one entry per column (e.g. \code{domain = list(c(0, 1), c(0, 10))}); a
+single \code{domain} vector is used for all columns. Because this interface
+captures evaluator names as text, supply the evaluator as a string rather
+than a bare function name.
+
+To nest functions that were observed on \emph{different} grids, call \code{tf_nest()}
+once per grid and join the results on \code{.id} (see examples). This includes
+"padded" data where a second variable and its own \code{arg} column are repeated
+to fill up the rows of a finer grid.
 }
 \examples{
 d <- dplyr::tibble(id = rep(1:3, each = 5), arg = rep(1:5, 3), value = rnorm(15))
 tf_nest(d, .id = id, .arg = arg)
+
+# two variables observed on different grids, in "padded" long format:
+# value_2 is observed on a coarser grid (time_2), and its rows are repeated
+# to fill up the rows of the finer grid of value_1 (time_1).
+d2 <- dplyr::tibble(
+  id = rep(1:2, each = 4),
+  time_1 = rep(0:3, 2),
+  value_1 = rnorm(8),
+  time_2 = rep(c(0, 0, 2, 2), 2),
+  value_2 = rep(rnorm(4), each = 2)
+)
+# nest each grid separately, then join on the id:
+f1 <- d2 |>
+  dplyr::select(id, arg = time_1, value_1) |>
+  tf_nest(value_1, .id = id, .arg = arg)
+f2 <- d2 |>
+  dplyr::select(id, arg = time_2, value_2) |>
+  dplyr::distinct() |> # undo the padding
+  tf_nest(value_2, .id = id, .arg = arg)
+dplyr::left_join(f1, f2, by = "id")
 }
 \seealso{
 \code{\link[tf:tfd]{tfd()}} for details on \code{domain} and \code{evaluator}.
