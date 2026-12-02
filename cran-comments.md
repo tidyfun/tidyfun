@@ -4,17 +4,21 @@
 
 ## Test environments
 
-* local: Linux Mint 22.1, R 4.5.2
-  `R CMD build`
-  `R CMD check --as-cran`
-  `pkgdown::build_site()`
-* win-builder: R-devel and R-release
+* local: Linux Mint 22.1, R 4.6.2, with S7 1.0.0 and ggplot2 4.0.4
+  `R CMD check --as-cran --run-donttest` (incl. CRAN incoming feasibility):
+  only NOTE is the missing local HTML Tidy
+  `R CMD check --as-cran` with `_R_CHECK_DEPENDS_ONLY_=true`: OK
+  `pkgdown::build_site()`: OK
+* R-hub: linux, macos-arm64, windows (all R-devel): OK
+* win-builder: R-devel and R-release 
 
 ## Release comments
 
-Feature release: adds `ggplot2` visualization and `tidyr`-style wrangling
-support for the vector-valued functional data classes introduced in
-tf 0.5.0, plus a new vignette. Requires tf (>= 0.5.0), released 2026-07-15.
+Patch release fixing the check ERRORs (examples, tests, vignettes) caused by
+S7 1.0.0: subsets of ggplot2's S7 `aes()` mappings that were re-classed as
+"uneval" are now treated as S7 objects and rejected by `ggplot()`. Mappings
+are now always rebuilt via `aes()`. Also includes small new plotting features
+(phase-plane plots, colour-by-argument trajectories).
 
 ## Reverse dependencies
 

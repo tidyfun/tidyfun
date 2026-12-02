@@ -1,5 +1,8 @@
-# tidyfun 0.2.0
+# tidyfun 0.2.1
 
+* Fixed `tf_ggplot()` for S7 >= 1.0.0: aesthetic mappings are now rebuilt with
+  `aes()` instead of re-classing subsets of S7 mapping objects, which ggplot2
+  rejected with "`mapping` must be created by `aes()`".
 * Package logo is now `man/figures/logo.png` (animated PNG) instead of
   `logo.gif`, so it is picked up by dynamic HTML help and `tools::pkg2HTML()`
   refmans.
@@ -12,6 +15,9 @@
   turns a univariate `tf` into a two-component `tf_mv` of derivatives
   (velocity vs. acceleration by default) that can be plotted as a trajectory
   with `tf_ggplot()` or `autoplot()`.
+
+# tidyfun 0.2.0
+
 * `ggplot2` support for multivariate functional data (`tf_mv` columns, see
   `tf::tfd_mv()`): map them with `aes(tf = ...)` in `tf_ggplot()`, with
   `type = "facet"` (value-vs-arg curves, one panel per output dimension) or
