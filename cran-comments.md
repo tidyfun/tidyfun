@@ -5,10 +5,12 @@
 ## Test environments
 
 * local: Linux Mint 22.1, R 4.6.2, with S7 1.0.0 and ggplot2 4.0.4
-  `R CMD check --run-donttest`
-  `R CMD check --as-cran`
-* win-builder: R-devel and R-release (TODO: run before submission)
-* R-hub: linux, macos, macos-arm64, windows (R-devel) (TODO: run before submission)
+  `R CMD check --as-cran --run-donttest` (incl. CRAN incoming feasibility):
+  only NOTE is the missing local HTML Tidy
+  `R CMD check --as-cran` with `_R_CHECK_DEPENDS_ONLY_=true`: OK
+  `pkgdown::build_site()`: OK
+* R-hub: linux, macos-arm64, windows (all R-devel): OK
+* win-builder: R-devel and R-release (TODO: confirm results before submission)
 
 ## Release comments
 
