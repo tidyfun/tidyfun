@@ -649,20 +649,20 @@ summary(pinch_reg)
 ## 
 ## 20 curve(s) on [0, 0.3]
 ## 
-## Amplitude variance reduction: 96.6%
+## Amplitude variance reduction: 96.5%
 ## 
 ## Inverse warp deviations from identity (relative to domain length):
 ##     0%    10%    25%    50%    75%    90%   100% 
-## 0.0320 0.0669 0.0765 0.1160 0.1458 0.1860 0.2108 
+## 0.0322 0.0685 0.0746 0.1155 0.1478 0.1853 0.2101 
 ## 
 ## Inverse warp slopes (1 = identity):
-##   overall range: [0.143, 7]
+##   overall range: [0.096, 9.597]
 ##   per-curve min slopes:
 ##    0%   10%   25%   50%   75%   90%  100% 
-## 0.143 0.143 0.143 0.167 0.200 0.333 0.333 
+## 0.096 0.111 0.119 0.179 0.223 0.277 0.401 
 ##   per-curve max slopes:
-##   0%  10%  25%  50%  75%  90% 100% 
-##    2    4    7    7    7    7    7
+##    0%   10%   25%   50%   75%   90%  100% 
+## 2.000 2.800 6.936 7.643 8.983 9.203 9.597
 plot(pinch_reg)
 ```
 

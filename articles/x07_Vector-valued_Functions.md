@@ -486,12 +486,12 @@ alone flattens the real between-subject differences:
 ``` r
 
 round(tf_rotations(reg_shape)[, , 1], 3)   # rotation for subject 1
-#>         hip  knee
-#> hip   1.000 0.023
-#> knee -0.023 1.000
+#>        hip   knee
+#> hip  1.000 -0.011
+#> knee 0.011  1.000
 summary(as.numeric(tf_scales(reg_shape)))  # scales, relative to the template
 #>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-#>   178.0   199.9   213.2   214.7   229.5   256.8
+#>   178.7   200.8   214.2   215.7   230.5   257.9
 ```
 
 **Gait’s two axes are not interchangeable**: hip angle and knee angle
@@ -602,9 +602,9 @@ data.frame(
 #>         registration     sd_hip    sd_knee
 #> 1                raw 8.28498797 9.54533186
 #> 2       1 arc-length 8.04009724 7.39283787
-#> 3 2 reference (knee) 7.91270379 6.33047672
-#> 4          3 srvf_mv 8.20232891 8.22321203
-#> 5        4 shape (*) 0.01935199 0.02937269
+#> 3 2 reference (knee) 7.95714211 6.39456557
+#> 4          3 srvf_mv 8.07359697 6.60633925
+#> 5        4 shape (*) 0.01815336 0.02836947
 ```
 
 In degree units the phase rungs chip away at the spread only modestly –
@@ -735,7 +735,7 @@ rmse_per_subject <- sqrt(unlist(lapply(tf_evaluations(resid), function(m) {
 })))
 summary(rmse_per_subject)
 #>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-#>  0.1685  0.2931  0.3377  0.3485  0.4048  0.5658
+#>  0.2252  0.3043  0.3601  0.3638  0.4287  0.5744
 ```
 
 The first 2-3 FPCs explain most of the remaining within-component
@@ -765,13 +765,13 @@ also available.
 
 g_m <- tfb_mfpc(g_aligned, pve = 0.95)
 g_m
-#> tfb_mv<d=2>[39] (hip, knee): [0.025, 0.975] -> [-10.93848, 65.14214] x [0.405835, 80.19255]
+#> tfb_mv<d=2>[39] (hip, knee): [0.025, 0.975] -> [-10.87045, 65.68199] x [0.4836415, 80.69368]
 #> components in basis representation: 7 MFPCs
-#> [1]: ▆▆▅▅▄▄▃▃▂▂▂▂▃▄▅▆▇▇▇▆ | ▁▂▂▂▂▂▂▂▂▂▃▄▆▇▇▇▆▄▃▂
+#> [1]: ▆▆▅▅▄▄▃▃▂▂▂▂▃▄▅▆▇▇▆▆ | ▁▂▂▂▂▂▂▂▂▂▃▄▆▇▇▇▆▄▃▂
 #> [2]: ▇▇▆▅▄▄▃▂▁▁▁▂▃▄▆▇▇▇▇▇ | ▂▃▃▃▂▂▁▁▁▂▃▄▆▇█▇▆▅▃▂
 #> [3]: ▇▇▆▅▄▃▂▂▁▁▁▂▃▄▆▇███▇ | ▂▃▄▃▃▂▂▁▁▂▃▅▇███▇▅▃▂
-#> [4]: ▆▆▅▄▄▃▃▂▁▁▁▁▂▃▄▅▅▆▅▅ | ▁▂▂▂▂▁▁▁▁▁▂▄▆▇▇▇▆▄▁▁
-#> [5]: ▄▃▂▂▂▁▁▁▁▁▁▁▂▃▄▅▆▆▅▅ | ▁▁▁▁▁▁▁▁▁▂▃▄▆▇█▇▆▄▁▁
+#> [4]: ▆▅▅▄▄▃▂▂▁▁▁▁▂▃▄▅▅▆▅▅ | ▁▂▂▂▂▁▁▁▁▁▂▄▆▇▇▇▆▄▁▁
+#> [5]: ▄▃▂▂▂▁▁▁▁▁▁▁▁▃▄▅▆▆▅▅ | ▁▁▁▁▁▁▁▁▁▂▃▄▆▇█▇▆▄▁▁
 #> [6]: █▇▆▅▄▄▃▃▂▂▂▂▃▄▆▇████ | ▂▃▃▂▂▂▂▁▂▂▃▄▆▇▇▇▆▄▂▂
 #> 
 #>     [....]   (33 not shown)
@@ -782,7 +782,7 @@ ve     <- nu / sum(nu)                  # variance share per shared mode
 dim(scores)
 #> [1] 39  7
 round(head(ve, 4), 3)
-#> [1] 0.465 0.224 0.138 0.084
+#> [1] 0.467 0.224 0.138 0.081
 ```
 
 The multivariate eigenfunctions come back as a `tfd_mv` – one bivariate
@@ -834,8 +834,8 @@ data.frame(
   rmse           = round(c(rmse_mv(g_b), rmse_mv(g_m)), 3)
 )
 #>    representation stored_scores  rmse
-#> 1 independent FPC            23 0.359
-#> 2     joint MFPCA             7 1.228
+#> 1 independent FPC            22 0.372
+#> 2     joint MFPCA             7 1.224
 ```
 
 The first 2 shared modes already capture 69% of the joint variance. New

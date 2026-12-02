@@ -36,19 +36,8 @@ parse_tf_aesthetics(ggplot2::aes(tf = f, color = group))
 #> <empty>
 #> 
 #> $regular_aes
-#> $colour
-#> <quosure>
-#> expr: ^group
-#> env:  0x5557a50664d0
-#> 
-#> attr(,"class")
-#> [1] "uneval"
-#> attr(,"S7_class")
-#> <ggplot2::mapping> class
-#> @ parent     : S3<gg>
-#> @ constructor: function(x, ..., env) {...}
-#> @ validator  : <NULL>
-#> @ properties :
+#> Aesthetic mapping: 
+#> * `colour` -> `group`
 #> 
 parse_tf_aesthetics(ggplot2::aes(x = x, y = y))
 #> $tf_aes
@@ -60,23 +49,8 @@ parse_tf_aesthetics(ggplot2::aes(x = x, y = y))
 #> <empty>
 #> 
 #> $regular_aes
-#> $x
-#> <quosure>
-#> expr: ^x
-#> env:  0x5557a50664d0
-#> 
-#> $y
-#> <quosure>
-#> expr: ^y
-#> env:  0x5557a50664d0
-#> 
-#> attr(,"class")
-#> [1] "uneval"
-#> attr(,"S7_class")
-#> <ggplot2::mapping> class
-#> @ parent     : S3<gg>
-#> @ constructor: function(x, ..., env) {...}
-#> @ validator  : <NULL>
-#> @ properties :
+#> Aesthetic mapping: 
+#> * `x` -> `x`
+#> * `y` -> `y`
 #> 
 ```

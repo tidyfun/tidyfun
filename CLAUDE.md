@@ -13,7 +13,7 @@ with code in this repository.
   - Run single test:
     `testthat::test_file("tests/testthat/test-filename.R")`
   - Code coverage:
-    [`covr::package_coverage()`](http://covr.r-lib.org/reference/package_coverage.md)
+    [`covr::package_coverage()`](https://covr.r-lib.org/reference/package_coverage.html)
 - In the terminal, wrap the commands above like this:
   `Rscript -e "devtools::load_all(); <COMMAND>"`
 

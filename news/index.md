@@ -1,9 +1,16 @@
 # Changelog
 
-## tidyfun 0.2.0
+## tidyfun 0.2.1
 
-CRAN release: 2026-07-16
-
+- Fixed
+  [`tf_ggplot()`](https://tidyfun.github.io/tidyfun/reference/tf_ggplot.md)
+  for S7 \>= 1.0.0: aesthetic mappings are now rebuilt with
+  [`aes()`](https://ggplot2.tidyverse.org/reference/aes.html) instead of
+  re-classing subsets of S7 mapping objects, which ggplot2 rejected with
+  “`mapping` must be created by
+  [`aes()`](https://ggplot2.tidyverse.org/reference/aes.html)”.
+- Vignette figures are compressed with `pngquant` (when available at
+  build time), roughly halving the size of the source package.
 - Package logo is now `man/figures/logo.png` (animated PNG) instead of
   `logo.gif`, so it is picked up by dynamic HTML help and
   [`tools::pkg2HTML()`](https://rdrr.io/r/tools/pkg2HTML.html) refmans.
@@ -25,6 +32,11 @@ CRAN release: 2026-07-16
   [`tf_ggplot()`](https://tidyfun.github.io/tidyfun/reference/tf_ggplot.md)
   or
   [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html).
+
+## tidyfun 0.2.0
+
+CRAN release: 2026-07-16
+
 - `ggplot2` support for multivariate functional data (`tf_mv` columns,
   see
   [`tf::tfd_mv()`](https://tidyfun.github.io/tf/reference/tfd_mv.html)):
