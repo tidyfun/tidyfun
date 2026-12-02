@@ -3,6 +3,8 @@
 * Fixed `tf_ggplot()` for S7 >= 1.0.0: aesthetic mappings are now rebuilt with
   `aes()` instead of re-classing subsets of S7 mapping objects, which ggplot2
   rejected with "`mapping` must be created by `aes()`".
+* Vignette figures are compressed with `pngquant` (when available at build
+  time), roughly halving the size of the source package.
 * Package logo is now `man/figures/logo.png` (animated PNG) instead of
   `logo.gif`, so it is picked up by dynamic HTML help and `tools::pkg2HTML()`
   refmans.

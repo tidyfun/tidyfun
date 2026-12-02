@@ -22,6 +22,12 @@ knitr::opts_chunk$set(
   out.width = "90%"
 )
 
+# shrink embedded PNGs (256-colour quantization) when pngquant is available
+if (nzchar(Sys.which("pngquant"))) {
+  knitr::knit_hooks$set(pngquant = knitr::hook_pngquant)
+  knitr::opts_chunk$set(pngquant = "--speed=1 --quality=70-95")
+}
+
 library(tidyverse)
 library(viridisLite)
 library(lme4)

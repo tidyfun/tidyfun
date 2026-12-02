@@ -20,6 +20,13 @@ knitr::opts_chunk$set(
   dpi  = 96,
   out.width = "100%"
 )
+
+# shrink embedded PNGs (256-colour quantization) when pngquant is available
+if (nzchar(Sys.which("pngquant"))) {
+  knitr::knit_hooks$set(pngquant = knitr::hook_pngquant)
+  knitr::opts_chunk$set(pngquant = "--speed=1 --quality=70-95")
+}
+
 set.seed(1)
 # the elastic registration methods (tf_register(method = "srvf_mv"),
 # tf_register_shape()) require the suggested fdasrvf package; the chunks
