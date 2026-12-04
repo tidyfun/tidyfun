@@ -1,11 +1,10 @@
 # tidyfun (development version)
 
-* `tf_nest()` accepts functions as `evaluator` (by name, as any expression
-  returning one, or in a list with one entry per column) in addition to
-  strings; before, a function failed the length check. Evaluators defined
-  where `tf_nest()` is called are found, also when given as strings. Other
-  than for the evaluators exported by tf under their names, this requires
-  tf >= 0.6.0.
+* `tf_nest()` accepts functions as `evaluator` (also in a list with one entry
+  per column) in addition to strings; before, a function failed the length
+  check. A string that is not the name of one of tf's evaluators is looked up
+  as a function where `tf_nest()` is called, so evaluators defined inside
+  functions work. Evaluators other than tf's own require tf >= 0.6.0.
 
 # tidyfun 0.2.1
 

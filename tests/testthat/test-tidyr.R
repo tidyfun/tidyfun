@@ -119,25 +119,28 @@ test_that("tf_nest works", {
 
 # tidyfun#219
 test_that("tf_nest accepts evaluators as strings, per column or for all", {
-  f <- tf_rgp(3, 11L)
-  data <- inner_join(tf_unnest(f), tf_unnest(f + 1), by = c("id", "arg"))
+  f <- tfd(rbind(c(2, 8, 3), c(1, 0, 4)), arg = c(0, 1, 2))
+  data <- inner_join(tf_unnest(f), tf_unnest(f + 10), by = c("id", "arg"))
   ev_name <- function(x) attr(x, "evaluator_name")
+  off_grid <- function(x) tf_evaluate(x[1], 0.5)[[1]]
 
-  expect_identical(ev_name(tf_nest(data)$value.x), "tf_approx_linear")
+  nested <- tf_nest(data)
+  expect_identical(ev_name(nested$value.x), "tf_approx_linear")
+  expect_identical(off_grid(nested$value.x), 5)
+  expect_identical(off_grid(nested$value.y), 15)
   nested <- tf_nest(data, evaluator = "tf_approx_spline")
   expect_identical(ev_name(nested$value.x), "tf_approx_spline")
   expect_identical(ev_name(nested$value.y), "tf_approx_spline")
+  expect_equal(
+    off_grid(nested$value.x),
+    off_grid(tfd(f, evaluator = tf_approx_spline))
+  )
+  expect_false(isTRUE(all.equal(off_grid(nested$value.x), 5)))
   nested <- tf_nest(data, evaluator = c("tf_approx_locf", "tf_approx_nocb"))
   expect_identical(ev_name(nested$value.x), "tf_approx_locf")
   expect_identical(ev_name(nested$value.y), "tf_approx_nocb")
-  expect_identical(
-    tf_evaluate(nested$value.x[1], 0.05)[[1]],
-    tf_evaluations(f)[[1]][1]
-  )
-  expect_identical(
-    tf_evaluate(nested$value.y[1], 0.05)[[1]],
-    tf_evaluations(f + 1)[[1]][2]
-  )
+  expect_identical(off_grid(nested$value.x), 2)
+  expect_identical(off_grid(nested$value.y), 18)
 
   expect_error(
     tf_nest(data, evaluator = rep("tf_approx_linear", 3)),
@@ -145,31 +148,57 @@ test_that("tf_nest accepts evaluators as strings, per column or for all", {
   )
   expect_error(tf_nest(data, evaluator = 1), "must be a function")
   expect_error(
-    tf_nest(data, evaluator = list("tf_approx_linear", NULL)),
+    tf_nest(data, evaluator = list("tf_approx_linear", 1)),
     "must be a function"
   )
+  expect_error(tf_nest(data, evaluator = "no_such_evaluator"))
 })
 
-test_that("tf_nest accepts built-in evaluators as functions", {
-  skip_if(packageVersion("tf") < "0.6.0")
-  f <- tf_rgp(3, 11L)
-  data <- inner_join(tf_unnest(f), tf_unnest(f + 1), by = c("id", "arg"))
+test_that("tf_nest: names of tf's evaluators always mean tf's evaluators", {
+  f <- tfd(rbind(c(2, 8, 3), c(1, 0, 4)), arg = c(0, 1, 2))
+  data <- inner_join(tf_unnest(f), tf_unnest(f + 10), by = c("id", "arg"))
+  off_grid <- function(x) tf_evaluate(x[1], 0.5)[[1]]
+  nested <- local({
+    tf_approx_linear <- function(x, arg, evaluations) rep(42, length(x))
+    tf_approx_locf <- "tf_approx_nocb"
+    list(tf_nest(data), tf_nest(data, evaluator = "tf_approx_locf"))
+  })
+  expect_identical(off_grid(nested[[1]]$value.x), 5)
+  expect_identical(off_grid(nested[[2]]$value.x), 2)
+})
+
+test_that("tf_nest accepts tf's evaluators as functions", {
+  f <- tfd(rbind(c(2, 8, 3), c(1, 0, 4)), arg = c(0, 1, 2))
+  data <- inner_join(tf_unnest(f), tf_unnest(f + 10), by = c("id", "arg"))
   ev_name <- function(x) attr(x, "evaluator_name")
+  off_grid <- function(x) tf_evaluate(x[1], 0.5)[[1]]
 
-  nested <- tf_nest(data, evaluator = tf_approx_spline)
-  expect_identical(ev_name(nested$value.x), "tf_approx_spline")
-  expect_identical(tf_evaluator(nested$value.y), tf_approx_spline)
-  nested <- tf_nest(data, evaluator = tf::tf_approx_locf)
-  expect_identical(tf_evaluator(nested$value.x), tf_approx_locf)
-  nested <- tf_nest(data, evaluator = list(tf_approx_locf, "tf_approx_nocb"))
-  expect_identical(tf_evaluator(nested$value.x), tf_approx_locf)
-  expect_identical(tf_evaluator(nested$value.y), tf_approx_nocb)
+  nested <- tf_nest(data, evaluator = tf_approx_locf)
+  expect_identical(ev_name(nested$value.x), "tf_approx_locf")
+  expect_identical(ev_name(nested$value.y), "tf_approx_locf")
+  expect_identical(off_grid(nested$value.x), 2)
+  expect_identical(off_grid(nested$value.y), 12)
+  nested <- tf_nest(
+    data,
+    evaluator = list(tf::tf_approx_nocb, "tf_approx_locf")
+  )
+  expect_identical(off_grid(nested$value.x), 8)
+  expect_identical(off_grid(nested$value.y), 12)
+  # evaluated once, as an ordinary argument
+  count <- 0
+  nested <- tf_nest(data, evaluator = {
+    count <- count + 1
+    tf_approx_nocb
+  })
+  expect_identical(count, 1)
+  expect_identical(off_grid(nested$value.y), 18)
 })
 
-test_that("tf_nest finds evaluators defined where it is called", {
-  skip_if(packageVersion("tf") < "0.6.0")
-  f <- tf_rgp(3, 11L)
-  data <- inner_join(tf_unnest(f), tf_unnest(f + 1), by = c("id", "arg"))
+test_that("tf_nest accepts evaluators defined where it is called", {
+  f <- tfd(rbind(c(2, 8, 3), c(1, 0, 4)), arg = c(0, 1, 2))
+  data <- inner_join(tf_unnest(f), tf_unnest(f + 10), by = c("id", "arg"))
+  off_grid <- function(x) tf_evaluate(x[1], 0.5)[[1]]
+  wrap <- function(d, ...) tf_nest(d, ...)
   nest_local <- function(how) {
     my_ev <- function(x, arg, evaluations) rep(42, length(x))
     other_ev <- function(x, arg, evaluations) rep(-1, length(x))
@@ -178,20 +207,27 @@ test_that("tf_nest finds evaluators defined where it is called", {
       name = tf_nest(data, evaluator = my_ev),
       string = tf_nest(data, evaluator = "my_ev"),
       strings = tf_nest(data, evaluator = c("my_ev", "other_ev")),
-      list = tf_nest(data, evaluator = list(my_ev, "tf_approx_linear")),
+      list = tf_nest(data, evaluator = list(my_ev, "tf_approx_locf")),
+      null = tf_nest(data, evaluator = list(my_ev, NULL)),
+      forwarded = wrap(data, evaluator = my_ev),
+      lapply = lapply(list(data), tf_nest, evaluator = my_ev)[[1]],
       anonymous = tf_nest(
         data,
         evaluator = function(x, arg, evaluations) rep(7, length(x))
       )
     )
   }
-  off_grid <- function(x) tf_evaluate(x[1], 0.05)[[1]]
+  if (packageVersion("tf") < "0.6.0") {
+    expect_error(nest_local("name"), "0.6.0")
+    expect_error(nest_local("string"), "0.6.0")
+    expect_error(nest_local("anonymous"), "0.6.0")
+    skip("custom evaluators need tf >= 0.6.0")
+  }
 
-  for (how in c("name", "string")) {
+  for (how in c("name", "string", "forwarded", "lapply")) {
     nested <- nest_local(how)
     expect_identical(off_grid(nested$value.x), 42)
     expect_identical(off_grid(nested$value.y), 42)
-    expect_identical(attr(nested$value.x, "evaluator_name"), "my_ev")
     # on-grid values and later operations are unaffected by where it was defined
     expect_equal(nested$value.x, f, ignore_attr = TRUE)
     expect_identical(off_grid(nested$value.x + 1), 42)
@@ -201,10 +237,11 @@ test_that("tf_nest finds evaluators defined where it is called", {
   expect_identical(off_grid(nested$value.y), -1)
   nested <- nest_local("list")
   expect_identical(off_grid(nested$value.x), 42)
-  expect_identical(tf_evaluator(nested$value.y), tf_approx_linear)
+  expect_identical(off_grid(nested$value.y), 12)
+  nested <- nest_local("null")
+  expect_identical(off_grid(nested$value.x), 42)
+  expect_identical(off_grid(nested$value.y), 15)
   expect_identical(off_grid(nest_local("anonymous")$value.y), 7)
-
-  expect_error(tf_nest(data, evaluator = "no_such_evaluator"))
 })
 
 test_that("tf_nest points to nest-and-join for padded data on two grids", {
