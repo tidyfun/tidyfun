@@ -118,7 +118,17 @@ of the observed functions. Defaults to "arg".</p></dd>
 
 
 <dt id="arg-evaluator">evaluator<a class="anchor" aria-label="anchor" href="#arg-evaluator"></a></dt>
-<dd><p>optional. A function accepting arguments x, arg, evaluations. See <code><a href="https://tidyfun.github.io/tf/reference/tfd.html" class="external-link">tf::tfd()</a></code> for details.</p></dd>
+<dd><p>the evaluator of the new <code>tfd</code> columns, see <code><a href="https://tidyfun.github.io/tf/reference/tfd.html" class="external-link">tf::tfd()</a></code>:
+a function with arguments <code>x</code>, <code>arg</code>, <code>evaluations</code>, or the name of such
+a function as a string. A character vector or a list of functions and / or
+strings with one entry per column sets them separately (<code>NULL</code> entries
+mean linear interpolation).
+The names of functions in <span class="pkg">tf</span> (<code>"tf_approx_linear"</code>, ...) always
+mean those; any other string is looked up as a function in the
+environment <code>tf_nest()</code> is called from. If that is not where the function
+is defined (e.g. in <code>lapply(dfs, tf_nest, evaluator = ...)</code>), supply the
+function itself. Evaluators other than the ones exported by <span class="pkg">tf</span>
+require <span class="pkg">tf</span> 0.6.0 or newer.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -130,11 +140,10 @@ of the observed functions. Defaults to "arg".</p></dd>
     <p>All columns selected in <code>...</code> are evaluated on the <strong>same</strong> grid: the one
 given by <code>.arg</code>. <code>domain</code> and <code>evaluator</code> are the only properties that can
 differ between them. To set them per column, supply <code>evaluator</code> as a
-character vector and <code>domain</code> as a list of length-2 numeric vectors, each
-with one entry per column (e.g. <code>domain = list(c(0, 1), c(0, 10))</code>); a
-single <code>domain</code> vector is used for all columns. Because this interface
-captures evaluator names as text, supply the evaluator as a string rather
-than a bare function name.</p>
+character vector or a list and <code>domain</code> as a list of length-2 numeric
+vectors, each with one entry per column
+(e.g. <code>domain = list(c(0, 1), c(0, 10))</code>); a single <code>evaluator</code> or <code>domain</code>
+is used for all columns.</p>
 <p>To nest functions that were observed on <em>different</em> grids, call <code>tf_nest()</code>
 once per grid and join the results on <code>.id</code> (see examples). This includes
 "padded" data where a second variable and its own <code>arg</code> column are repeated

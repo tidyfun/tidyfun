@@ -1,6 +1,19 @@
 # Changelog
 
+## tidyfun (development version)
+
+- [`tf_nest()`](https://tidyfun.github.io/tidyfun/reference/tf_nest.md)
+  accepts functions as `evaluator` (also in a list with one entry per
+  column) in addition to strings; before, a function failed the length
+  check. A string that is not the name of one of tf’s evaluators is
+  looked up as a function where
+  [`tf_nest()`](https://tidyfun.github.io/tidyfun/reference/tf_nest.md)
+  is called, so evaluators defined inside functions work. Evaluators
+  other than tf’s own require tf \>= 0.6.0.
+
 ## tidyfun 0.2.1
+
+CRAN release: 2026-12-02
 
 - Fixed
   [`tf_ggplot()`](https://tidyfun.github.io/tidyfun/reference/tf_ggplot.md)

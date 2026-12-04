@@ -602,7 +602,7 @@ data.frame(
 #>         registration     sd_hip    sd_knee
 #> 1                raw 8.28498797 9.54533186
 #> 2       1 arc-length 8.04009724 7.39283787
-#> 3 2 reference (knee) 7.95714211 6.39456557
+#> 3 2 reference (knee) 7.93335986 6.37728010
 #> 4          3 srvf_mv 8.07359697 6.60633925
 #> 5        4 shape (*) 0.01815336 0.02836947
 ```
@@ -735,7 +735,7 @@ rmse_per_subject <- sqrt(unlist(lapply(tf_evaluations(resid), function(m) {
 })))
 summary(rmse_per_subject)
 #>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-#>  0.2252  0.3043  0.3601  0.3638  0.4287  0.5744
+#>  0.1740  0.2824  0.3653  0.3503  0.4006  0.5328
 ```
 
 The first 2-3 FPCs explain most of the remaining within-component
@@ -765,13 +765,13 @@ also available.
 
 g_m <- tfb_mfpc(g_aligned, pve = 0.95)
 g_m
-#> tfb_mv<d=2>[39] (hip, knee): [0.025, 0.975] -> [-10.87045, 65.68199] x [0.4836415, 80.69368]
+#> tfb_mv<d=2>[39] (hip, knee): [0.025, 0.975] -> [-10.84144, 65.4344] x [0.4970293, 80.75171]
 #> components in basis representation: 7 MFPCs
-#> [1]: ▆▆▅▅▄▄▃▃▂▂▂▂▃▄▅▆▇▇▆▆ | ▁▂▂▂▂▂▂▂▂▂▃▄▆▇▇▇▆▄▃▂
-#> [2]: ▇▇▆▅▄▄▃▂▁▁▁▂▃▄▆▇▇▇▇▇ | ▂▃▃▃▂▂▁▁▁▂▃▄▆▇█▇▆▅▃▂
+#> [1]: ▆▆▅▅▄▄▃▃▂▂▂▂▃▄▅▆▇▇▇▆ | ▁▂▂▂▂▂▂▂▂▂▃▄▆▇▇▇▆▄▃▂
+#> [2]: ▇▇▆▅▅▄▃▂▂▁▁▂▃▄▆▇▇▇▇▇ | ▂▃▃▃▂▂▁▁▁▂▃▄▆▇█▇▆▅▃▂
 #> [3]: ▇▇▆▅▄▃▂▂▁▁▁▂▃▄▆▇███▇ | ▂▃▄▃▃▂▂▁▁▂▃▅▇███▇▅▃▂
-#> [4]: ▆▅▅▄▄▃▂▂▁▁▁▁▂▃▄▅▅▆▅▅ | ▁▂▂▂▂▁▁▁▁▁▂▄▆▇▇▇▆▄▁▁
-#> [5]: ▄▃▂▂▂▁▁▁▁▁▁▁▁▃▄▅▆▆▅▅ | ▁▁▁▁▁▁▁▁▁▂▃▄▆▇█▇▆▄▁▁
+#> [4]: ▆▅▅▄▄▃▃▂▁▁▁▁▂▃▄▅▅▆▅▅ | ▁▂▂▂▂▁▁▁▁▁▂▄▆▇▇▇▆▄▁▁
+#> [5]: ▄▃▂▂▁▁▁▁▁▁▁▁▁▃▄▅▆▆▅▅ | ▁▁▁▁▁▁▁▁▁▂▃▄▆▇█▇▆▄▁▁
 #> [6]: █▇▆▅▄▄▃▃▂▂▂▂▃▄▆▇████ | ▂▃▃▂▂▂▂▁▂▂▃▄▆▇▇▇▆▄▂▂
 #> 
 #>     [....]   (33 not shown)
@@ -782,7 +782,7 @@ ve     <- nu / sum(nu)                  # variance share per shared mode
 dim(scores)
 #> [1] 39  7
 round(head(ve, 4), 3)
-#> [1] 0.467 0.224 0.138 0.081
+#> [1] 0.471 0.226 0.137 0.077
 ```
 
 The multivariate eigenfunctions come back as a `tfd_mv` – one bivariate
@@ -834,11 +834,11 @@ data.frame(
   rmse           = round(c(rmse_mv(g_b), rmse_mv(g_m)), 3)
 )
 #>    representation stored_scores  rmse
-#> 1 independent FPC            22 0.372
-#> 2     joint MFPCA             7 1.224
+#> 1 independent FPC            23 0.361
+#> 2     joint MFPCA             7 1.246
 ```
 
-The first 2 shared modes already capture 69% of the joint variance. New
+The first 2 shared modes already capture 70% of the joint variance. New
 subjects can be projected onto this fitted basis with
 [`tf_rebase()`](https://tidyfun.github.io/tf/reference/tf_rebase.html),
 which re-scores them jointly rather than component by component.

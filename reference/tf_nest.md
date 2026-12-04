@@ -55,9 +55,18 @@ tf_nest(
 
 - evaluator:
 
-  optional. A function accepting arguments x, arg, evaluations. See
-  [`tf::tfd()`](https://tidyfun.github.io/tf/reference/tfd.html) for
-  details.
+  the evaluator of the new `tfd` columns, see
+  [`tf::tfd()`](https://tidyfun.github.io/tf/reference/tfd.html): a
+  function with arguments `x`, `arg`, `evaluations`, or the name of such
+  a function as a string. A character vector or a list of functions and
+  / or strings with one entry per column sets them separately (`NULL`
+  entries mean linear interpolation). The names of functions in tf
+  (`"tf_approx_linear"`, ...) always mean those; any other string is
+  looked up as a function in the environment `tf_nest()` is called from.
+  If that is not where the function is defined (e.g. in
+  `lapply(dfs, tf_nest, evaluator = ...)`), supply the function itself.
+  Evaluators other than the ones exported by tf require tf 0.6.0 or
+  newer.
 
 ## Value
 
@@ -68,11 +77,10 @@ a data frame with (at least) `.id` and `tfd` columns
 All columns selected in `...` are evaluated on the **same** grid: the
 one given by `.arg`. `domain` and `evaluator` are the only properties
 that can differ between them. To set them per column, supply `evaluator`
-as a character vector and `domain` as a list of length-2 numeric
-vectors, each with one entry per column (e.g.
-`domain = list(c(0, 1), c(0, 10))`); a single `domain` vector is used
-for all columns. Because this interface captures evaluator names as
-text, supply the evaluator as a string rather than a bare function name.
+as a character vector or a list and `domain` as a list of length-2
+numeric vectors, each with one entry per column (e.g.
+`domain = list(c(0, 1), c(0, 10))`); a single `evaluator` or `domain` is
+used for all columns.
 
 To nest functions that were observed on *different* grids, call
 `tf_nest()` once per grid and join the results on `.id` (see examples).
