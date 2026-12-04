@@ -189,11 +189,10 @@ tf_spread <- function(data, value, arg, sep = "_", interpolate = FALSE) {
 #' All columns selected in `...` are evaluated on the **same** grid: the one
 #' given by `.arg`. `domain` and `evaluator` are the only properties that can
 #' differ between them. To set them per column, supply `evaluator` as a
-#' character vector and `domain` as a list of length-2 numeric vectors, each
-#' with one entry per column (e.g. `domain = list(c(0, 1), c(0, 10))`); a
-#' single `domain` vector is used for all columns. Because this interface
-#' captures evaluator names as text, supply the evaluator as a string rather
-#' than a bare function name.
+#' character vector or a list and `domain` as a list of length-2 numeric
+#' vectors, each with one entry per column
+#' (e.g. `domain = list(c(0, 1), c(0, 10))`); a single `evaluator` or `domain`
+#' is used for all columns.
 #'
 #' To nest functions that were observed on *different* grids, call `tf_nest()`
 #' once per grid and join the results on `.id` (see examples). This includes
@@ -210,6 +209,17 @@ tf_spread <- function(data, value, arg, sep = "_", interpolate = FALSE) {
 #' @param .arg the (bare or quoted) name of the column defining the `arg`-values
 #'   of the observed functions. Defaults to "arg".
 #' @inheritParams tf_gather
+#' @param evaluator the evaluator of the new `tfd` columns, see [tf::tfd()]:
+#'   a function with arguments `x`, `arg`, `evaluations`, or the name of such
+#'   a function as a string. A character vector or a list of functions and / or
+#'   strings with one entry per column sets them separately (`NULL` entries
+#'   mean linear interpolation).
+#'   The names of functions in \pkg{tf} (`"tf_approx_linear"`, ...) always
+#'   mean those; any other string is looked up as a function in the
+#'   environment `tf_nest()` is called from. If that is not where the function
+#'   is defined (e.g. in `lapply(dfs, tf_nest, evaluator = ...)`), supply the
+#'   function itself. Evaluators other than the ones exported by \pkg{tf}
+#'   require \pkg{tf} 0.6.0 or newer.
 #' @returns a data frame with (at least) `.id` and `tfd` columns
 #' @export
 #' @family tidyfun data wrangling functions
@@ -268,11 +278,7 @@ tf_nest <- function(
     return(data)
   }
   # homogenize inputs:
-  if (!length(evaluator) %in% c(1, n_value_vars)) {
-    cli::cli_abort(
-      "{.arg evaluator} length must be 1 or {n_value_vars}, not {length(evaluator)}."
-    )
-  }
+  evaluator <- nest_evaluators(evaluator, n_value_vars, env = caller_env())
   if (!is.list(domain)) {
     domain <- replicate(n_value_vars, domain, simplify = FALSE)
   } else {
@@ -281,13 +287,6 @@ tf_nest <- function(
         "{.arg domain} length must be 1 or {n_value_vars}, not {length(domain)}."
       )
     }
-  }
-
-  evaluator <- as.list(evaluator)
-  if (!length(evaluator) %in% c(1, n_value_vars)) {
-    cli::cli_abort(
-      "{.arg evaluator} length must be 1 or {n_value_vars}, not {length(evaluator)}."
-    )
   }
 
   remaining <- setdiff(names(data), c(id_var, arg_var, value_vars))
@@ -344,6 +343,72 @@ tf_nest <- function(
     ret[[v]] <- tfd_list[[v]][id_index, ]
   }
   ret
+}
+
+# The evaluators for the columns nested by tf_nest(), as a list of things to
+# hand to tfd(): the name of one of tf's own evaluators or a function
+# (NULL entries mean the default, linear interpolation).
+# tf's evaluators are passed on by name (also when given as functions), so
+# that these work with any version of tf and always mean tf's functions.
+# Any other string is looked up as a function in `env`, the environment
+# tf_nest() was called from, because tfd() cannot see that environment.
+nest_evaluators <- function(evaluator, n, env, call = caller_env()) {
+  if (is.function(evaluator)) {
+    evaluator <- list(evaluator)
+  }
+  evaluator <- as.list(evaluator)
+  if (!length(evaluator) %in% c(1, n)) {
+    cli::cli_abort(
+      "{.arg evaluator} length must be 1 or {n}, not {length(evaluator)}.",
+      call = call
+    )
+  }
+  valid <- map_lgl(evaluator, \(e) {
+    is.null(e) || is.function(e) || is_string(e)
+  })
+  if (!all(valid)) {
+    cli::cli_abort(
+      "{.arg evaluator} must be a function or the name of one, or a list or
+       character vector of these.",
+      call = call
+    )
+  }
+  tf_ns <- asNamespace("tf")
+  tf_evaluators <- grep("^tf_approx_", getNamespaceExports("tf"), value = TRUE)
+  map(evaluator, \(e) {
+    if (is.null(e)) {
+      return("tf_approx_linear")
+    }
+    if (is_string(e)) {
+      if (exists(e, envir = tf_ns, mode = "function", inherits = FALSE)) {
+        return(e)
+      }
+      name <- e
+      e <- get0(name, envir = env, mode = "function")
+      if (is.null(e)) {
+        cli::cli_abort(
+          "Can't find a function {.val {name}} to use as {.arg evaluator}.",
+          call = call
+        )
+      }
+    }
+    is_tf_evaluator <- map_lgl(tf_evaluators, \(name) {
+      identical(e, get(name, envir = tf_ns))
+    })
+    if (any(is_tf_evaluator)) {
+      return(tf_evaluators[is_tf_evaluator][1])
+    }
+    if (package_version(getNamespaceVersion("tf")) < "0.6.0") {
+      cli::cli_abort(
+        c(
+          "Evaluators other than the ones exported by {.pkg tf} need {.pkg tf} 0.6.0 or newer.",
+          i = "Installed: {.pkg tf} {getNamespaceVersion('tf')}."
+        ),
+        call = call
+      )
+    }
+    e
+  })
 }
 
 # Which of the non-constant columns `candidates` look like a second `arg`-grid
