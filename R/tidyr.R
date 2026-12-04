@@ -212,11 +212,14 @@ tf_spread <- function(data, value, arg, sep = "_", interpolate = FALSE) {
 #' @param evaluator the evaluator of the new `tfd` columns, see [tf::tfd()]:
 #'   a function with arguments `x`, `arg`, `evaluations`, or the name of such
 #'   a function as a string. A character vector or a list of functions and / or
-#'   strings with one entry per column sets them separately.
-#'   The names of the evaluators exported by \pkg{tf} (`"tf_approx_linear"`,
-#'   ...) always mean those; any other string is looked up as a function where
-#'   `tf_nest()` is called. Evaluators other than the ones exported by
-#'   \pkg{tf} require \pkg{tf} 0.6.0 or newer.
+#'   strings with one entry per column sets them separately (`NULL` entries
+#'   mean linear interpolation).
+#'   The names of functions in \pkg{tf} (`"tf_approx_linear"`, ...) always
+#'   mean those; any other string is looked up as a function in the
+#'   environment `tf_nest()` is called from. If that is not where the function
+#'   is defined (e.g. in `lapply(dfs, tf_nest, evaluator = ...)`), supply the
+#'   function itself. Evaluators other than the ones exported by \pkg{tf}
+#'   require \pkg{tf} 0.6.0 or newer.
 #' @returns a data frame with (at least) `.id` and `tfd` columns
 #' @export
 #' @family tidyfun data wrangling functions
@@ -343,8 +346,8 @@ tf_nest <- function(
 }
 
 # The evaluators for the columns nested by tf_nest(), as a list of things to
-# hand to tfd(): the name of one of tf's own evaluators, a function, or NULL
-# (tfd()'s default).
+# hand to tfd(): the name of one of tf's own evaluators or a function
+# (NULL entries mean the default, linear interpolation).
 # tf's evaluators are passed on by name (also when given as functions), so
 # that these work with any version of tf and always mean tf's functions.
 # Any other string is looked up as a function in `env`, the environment
@@ -373,11 +376,21 @@ nest_evaluators <- function(evaluator, n, env, call = caller_env()) {
   tf_ns <- asNamespace("tf")
   tf_evaluators <- grep("^tf_approx_", getNamespaceExports("tf"), value = TRUE)
   map(evaluator, \(e) {
-    if (is_string(e) && !exists(e, envir = tf_ns, mode = "function")) {
-      e <- get0(e, envir = env, mode = "function", ifnotfound = e)
+    if (is.null(e)) {
+      return("tf_approx_linear")
     }
-    if (!is.function(e)) {
-      return(e)
+    if (is_string(e)) {
+      if (exists(e, envir = tf_ns, mode = "function", inherits = FALSE)) {
+        return(e)
+      }
+      name <- e
+      e <- get0(name, envir = env, mode = "function")
+      if (is.null(e)) {
+        cli::cli_abort(
+          "Can't find a function {.val {name}} to use as {.arg evaluator}.",
+          call = call
+        )
+      }
     }
     is_tf_evaluator <- map_lgl(tf_evaluators, \(name) {
       identical(e, get(name, envir = tf_ns))

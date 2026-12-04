@@ -32,11 +32,14 @@ of the observed functions. Defaults to "arg".}
 \item{evaluator}{the evaluator of the new \code{tfd} columns, see \code{\link[tf:tfd]{tf::tfd()}}:
 a function with arguments \code{x}, \code{arg}, \code{evaluations}, or the name of such
 a function as a string. A character vector or a list of functions and / or
-strings with one entry per column sets them separately.
-The names of the evaluators exported by \pkg{tf} (\code{"tf_approx_linear"},
-...) always mean those; any other string is looked up as a function where
-\code{tf_nest()} is called. Evaluators other than the ones exported by
-\pkg{tf} require \pkg{tf} 0.6.0 or newer.}
+strings with one entry per column sets them separately (\code{NULL} entries
+mean linear interpolation).
+The names of functions in \pkg{tf} (\code{"tf_approx_linear"}, ...) always
+mean those; any other string is looked up as a function in the
+environment \code{tf_nest()} is called from. If that is not where the function
+is defined (e.g. in \code{lapply(dfs, tf_nest, evaluator = ...)}), supply the
+function itself. Evaluators other than the ones exported by \pkg{tf}
+require \pkg{tf} 0.6.0 or newer.}
 }
 \value{
 a data frame with (at least) \code{.id} and \code{tfd} columns

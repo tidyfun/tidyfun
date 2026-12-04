@@ -151,7 +151,14 @@ test_that("tf_nest accepts evaluators as strings, per column or for all", {
     tf_nest(data, evaluator = list("tf_approx_linear", 1)),
     "must be a function"
   )
-  expect_error(tf_nest(data, evaluator = "no_such_evaluator"))
+  expect_error(tf_nest(data, evaluator = "no_such_evaluator"), "Can't find")
+  # not found means not found: no lookup among tf_nest()'s own variables
+  d <- data.frame(id = 1, arg = 0:2, tf_approx_locf = c(2, 8, 3))
+  expect_error(tf_nest(d, evaluator = "x"), "Can't find")
+
+  nested <- tf_nest(data, evaluator = list("tf_approx_locf", NULL))
+  expect_identical(off_grid(nested$value.x), 2)
+  expect_identical(off_grid(nested$value.y), 15)
 })
 
 test_that("tf_nest: names of tf's evaluators always mean tf's evaluators", {
@@ -165,6 +172,26 @@ test_that("tf_nest: names of tf's evaluators always mean tf's evaluators", {
   })
   expect_identical(off_grid(nested[[1]]$value.x), 5)
   expect_identical(off_grid(nested[[2]]$value.x), 2)
+})
+
+test_that("tf_nest: a local evaluator wins over a global one of that name", {
+  skip_if(packageVersion("tf") < "0.6.0")
+  f <- tfd(rbind(c(2, 8, 3), c(1, 0, 4)), arg = c(0, 1, 2))
+  data <- inner_join(tf_unnest(f), tf_unnest(f + 10), by = c("id", "arg"))
+  rlang::local_bindings(
+    tidyfun_test_ev = function(x, arg, evaluations) rep(77, length(x)),
+    .env = globalenv()
+  )
+  nested <- local({
+    tidyfun_test_ev <- function(x, arg, evaluations) rep(88, length(x))
+    identity <- function(x, arg, evaluations) rep(99, length(x))
+    list(
+      tf_nest(data, evaluator = "tidyfun_test_ev"),
+      tf_nest(data, evaluator = "identity")
+    )
+  })
+  expect_identical(tf_evaluate(nested[[1]]$value.x[1], 0.5)[[1]], 88)
+  expect_identical(tf_evaluate(nested[[2]]$value.x[1], 0.5)[[1]], 99)
 })
 
 test_that("tf_nest accepts tf's evaluators as functions", {
@@ -210,6 +237,7 @@ test_that("tf_nest accepts evaluators defined where it is called", {
       list = tf_nest(data, evaluator = list(my_ev, "tf_approx_locf")),
       null = tf_nest(data, evaluator = list(my_ev, NULL)),
       forwarded = wrap(data, evaluator = my_ev),
+      do_call = do.call(tf_nest, list(data, evaluator = "my_ev")),
       lapply = lapply(list(data), tf_nest, evaluator = my_ev)[[1]],
       anonymous = tf_nest(
         data,
@@ -224,7 +252,7 @@ test_that("tf_nest accepts evaluators defined where it is called", {
     skip("custom evaluators need tf >= 0.6.0")
   }
 
-  for (how in c("name", "string", "forwarded", "lapply")) {
+  for (how in c("name", "string", "forwarded", "do_call", "lapply")) {
     nested <- nest_local(how)
     expect_identical(off_grid(nested$value.x), 42)
     expect_identical(off_grid(nested$value.y), 42)
