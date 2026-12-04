@@ -29,7 +29,14 @@ of the observed functions. Defaults to "arg".}
 
 \item{domain}{optional. Range of possible \code{arg}-values. See \code{\link[tf:tfd]{tf::tfd()}} for details.}
 
-\item{evaluator}{optional. A function accepting arguments x, arg, evaluations. See \code{\link[tf:tfd]{tf::tfd()}} for details.}
+\item{evaluator}{the evaluator of the new \code{tfd} columns, see \code{\link[tf:tfd]{tf::tfd()}}:
+a function with arguments \code{x}, \code{arg}, \code{evaluations} (given by name or as
+any expression returning one) or the name of such a function as a string.
+A character vector or a list of functions and / or strings with one entry
+per column sets them separately.
+Functions defined where \code{tf_nest()} is called are found by their name as
+well. Evaluators other than the ones exported by \pkg{tf} under their
+names (as strings or bare names) require \pkg{tf} 0.6.0 or newer.}
 }
 \value{
 a data frame with (at least) \code{.id} and \code{tfd} columns
@@ -46,11 +53,10 @@ appended as well.
 All columns selected in \code{...} are evaluated on the \strong{same} grid: the one
 given by \code{.arg}. \code{domain} and \code{evaluator} are the only properties that can
 differ between them. To set them per column, supply \code{evaluator} as a
-character vector and \code{domain} as a list of length-2 numeric vectors, each
-with one entry per column (e.g. \code{domain = list(c(0, 1), c(0, 10))}); a
-single \code{domain} vector is used for all columns. Because this interface
-captures evaluator names as text, supply the evaluator as a string rather
-than a bare function name.
+character vector or a list and \code{domain} as a list of length-2 numeric
+vectors, each with one entry per column
+(e.g. \code{domain = list(c(0, 1), c(0, 10))}); a single \code{evaluator} or \code{domain}
+is used for all columns.
 
 To nest functions that were observed on \emph{different} grids, call \code{tf_nest()}
 once per grid and join the results on \code{.id} (see examples). This includes

@@ -1,3 +1,12 @@
+# tidyfun (development version)
+
+* `tf_nest()` accepts functions as `evaluator` (by name, as any expression
+  returning one, or in a list with one entry per column) in addition to
+  strings; before, a function failed the length check. Evaluators defined
+  where `tf_nest()` is called are found, also when given as strings. Other
+  than for the evaluators exported by tf under their names, this requires
+  tf >= 0.6.0.
+
 # tidyfun 0.2.1
 
 * Fixed `tf_ggplot()` for S7 >= 1.0.0: aesthetic mappings are now rebuilt with

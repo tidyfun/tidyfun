@@ -189,11 +189,10 @@ tf_spread <- function(data, value, arg, sep = "_", interpolate = FALSE) {
 #' All columns selected in `...` are evaluated on the **same** grid: the one
 #' given by `.arg`. `domain` and `evaluator` are the only properties that can
 #' differ between them. To set them per column, supply `evaluator` as a
-#' character vector and `domain` as a list of length-2 numeric vectors, each
-#' with one entry per column (e.g. `domain = list(c(0, 1), c(0, 10))`); a
-#' single `domain` vector is used for all columns. Because this interface
-#' captures evaluator names as text, supply the evaluator as a string rather
-#' than a bare function name.
+#' character vector or a list and `domain` as a list of length-2 numeric
+#' vectors, each with one entry per column
+#' (e.g. `domain = list(c(0, 1), c(0, 10))`); a single `evaluator` or `domain`
+#' is used for all columns.
 #'
 #' To nest functions that were observed on *different* grids, call `tf_nest()`
 #' once per grid and join the results on `.id` (see examples). This includes
@@ -210,6 +209,14 @@ tf_spread <- function(data, value, arg, sep = "_", interpolate = FALSE) {
 #' @param .arg the (bare or quoted) name of the column defining the `arg`-values
 #'   of the observed functions. Defaults to "arg".
 #' @inheritParams tf_gather
+#' @param evaluator the evaluator of the new `tfd` columns, see [tf::tfd()]:
+#'   a function with arguments `x`, `arg`, `evaluations` (given by name or as
+#'   any expression returning one) or the name of such a function as a string.
+#'   A character vector or a list of functions and / or strings with one entry
+#'   per column sets them separately.
+#'   Functions defined where `tf_nest()` is called are found by their name as
+#'   well. Evaluators other than the ones exported by \pkg{tf} under their
+#'   names (as strings or bare names) require \pkg{tf} 0.6.0 or newer.
 #' @returns a data frame with (at least) `.id` and `tfd` columns
 #' @export
 #' @family tidyfun data wrangling functions
@@ -268,11 +275,7 @@ tf_nest <- function(
     return(data)
   }
   # homogenize inputs:
-  if (!length(evaluator) %in% c(1, n_value_vars)) {
-    cli::cli_abort(
-      "{.arg evaluator} length must be 1 or {n_value_vars}, not {length(evaluator)}."
-    )
-  }
+  evaluator <- nest_evaluators(enquo(evaluator), n_value_vars)
   if (!is.list(domain)) {
     domain <- replicate(n_value_vars, domain, simplify = FALSE)
   } else {
@@ -281,13 +284,6 @@ tf_nest <- function(
         "{.arg domain} length must be 1 or {n_value_vars}, not {length(domain)}."
       )
     }
-  }
-
-  evaluator <- as.list(evaluator)
-  if (!length(evaluator) %in% c(1, n_value_vars)) {
-    cli::cli_abort(
-      "{.arg evaluator} length must be 1 or {n_value_vars}, not {length(evaluator)}."
-    )
   }
 
   remaining <- setdiff(names(data), c(id_var, arg_var, value_vars))
@@ -327,12 +323,22 @@ tf_nest <- function(
   # keep first line of every id-level:
   ret <- ret |> slice(1) |> ungroup()
 
+  # tfd() is called from the environment tf_nest() was called from, so that
+  # it finds evaluators given by name that are defined there.
+  tfd_env <- env(caller_env(), .tf_nest_data = NULL, .tf_nest_domain = NULL)
   tfd_list <- pmap(
     list(value_vars, evaluator, domain),
     function(x, y, z) {
-      data |>
-        select(all_of(c(id_var, arg_var, x))) |>
-        tfd(evaluator = !!y, domain = z)
+      tfd_env$.tf_nest_data <- select(data, all_of(c(id_var, arg_var, x)))
+      tfd_env$.tf_nest_domain <- z
+      tfd_call <- call2(
+        "tfd",
+        quote(.tf_nest_data),
+        evaluator = y,
+        domain = quote(.tf_nest_domain),
+        .ns = "tf"
+      )
+      eval_bare(tfd_call, tfd_env)
     }
   )
   names(tfd_list) <- value_vars
@@ -344,6 +350,42 @@ tf_nest <- function(
     ret[[v]] <- tfd_list[[v]][id_index, ]
   }
   ret
+}
+
+# The evaluators for the columns nested by tf_nest(), as a list of things to
+# put into a call to tfd(): symbols (a function given by name: tfd() labels
+# the evaluator with it), strings or functions.
+# `evaluator` is the quosure of tf_nest()'s argument.
+nest_evaluators <- function(evaluator, n, call = caller_env()) {
+  evaluator_expr <- quo_get_expr(evaluator)
+  evaluator <- eval_tidy(evaluator)
+  if (is.function(evaluator)) {
+    evaluator <- list(
+      if (is_symbol(evaluator_expr)) {
+        evaluator_expr
+      } else {
+        evaluator
+      }
+    )
+  }
+  evaluator <- as.list(evaluator)
+  if (!length(evaluator) %in% c(1, n)) {
+    cli::cli_abort(
+      "{.arg evaluator} length must be 1 or {n}, not {length(evaluator)}.",
+      call = call
+    )
+  }
+  valid <- map_lgl(evaluator, \(e) {
+    is.function(e) || is_symbol(e) || is_string(e)
+  })
+  if (!all(valid)) {
+    cli::cli_abort(
+      "{.arg evaluator} must be a function or the name of one, or a list or
+       character vector of these.",
+      call = call
+    )
+  }
+  evaluator
 }
 
 # Which of the non-constant columns `candidates` look like a second `arg`-grid
