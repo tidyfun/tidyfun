@@ -385,11 +385,11 @@ nest_evaluators <- function(evaluator, n, env, call = caller_env()) {
     if (any(is_tf_evaluator)) {
       return(tf_evaluators[is_tf_evaluator][1])
     }
-    if (utils::packageVersion("tf") < "0.6.0") {
+    if (package_version(getNamespaceVersion("tf")) < "0.6.0") {
       cli::cli_abort(
         c(
           "Evaluators other than the ones exported by {.pkg tf} need {.pkg tf} 0.6.0 or newer.",
-          i = "Installed: {.pkg tf} {utils::packageVersion('tf')}."
+          i = "Installed: {.pkg tf} {getNamespaceVersion('tf')}."
         ),
         call = call
       )
