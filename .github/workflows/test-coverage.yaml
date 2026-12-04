@@ -14,6 +14,9 @@ permissions: read-all
 jobs:
   test-coverage:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # OIDC authentication for the codecov upload
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
 
@@ -47,7 +50,7 @@ jobs:
           files: ./cobertura.xml
           plugins: noop
           disable_search: true
-          token: ${{ secrets.CODECOV_TOKEN }}
+          use_oidc: true
 
       - name: Show testthat output
         if: always()
