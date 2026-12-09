@@ -718,9 +718,9 @@ data.</p>
 <span><span class="va">reg_aff</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tidyfun.github.io/tf/reference/tf_register.html" class="external-link">tf_register</a></span><span class="op">(</span><span class="va">x</span>, method <span class="op">=</span> <span class="st">"affine"</span>, type <span class="op">=</span> <span class="st">"shift_scale"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Warning: <span style="color: #00BBBB;">ℹ</span> 48 evaluations were `NA`</span></span>
 <span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> Returning irregular <span style="color: #0000BB;">&lt;tfd&gt;</span>.</span></span>
-<span><span class="co">#&gt; Warning: <span style="color: #00BBBB;">ℹ</span> 43 evaluations were `NA`</span></span>
+<span><span class="co">#&gt; Warning: <span style="color: #00BBBB;">ℹ</span> 46 evaluations were `NA`</span></span>
 <span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> Returning irregular <span style="color: #0000BB;">&lt;tfd&gt;</span>.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 43 evaluations were `NA`</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 46 evaluations were `NA`</span></span>
 <span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> Returning irregular <span style="color: #0000BB;">&lt;tfd&gt;</span>.</span></span>
 <span></span>
 <span><span class="co"># summary() gives a quick quantitative overview:</span></span>
@@ -733,17 +733,17 @@ data.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Inverse warp deviations from identity (relative to domain length):</span></span>
 <span><span class="co">#&gt;     0%    10%    25%    50%    75%    90%   100% </span></span>
-<span><span class="co">#&gt; 0.0503 0.0999 0.1205 0.1458 0.1682 0.1803 0.2205 </span></span>
+<span><span class="co">#&gt; 0.0500 0.0978 0.1212 0.1460 0.1678 0.1788 0.2203 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Inverse warp slopes (1 = identity):</span></span>
-<span><span class="co">#&gt;   overall range: [1.087, 1.284]</span></span>
+<span><span class="co">#&gt;   overall range: [1.087, 1.288]</span></span>
 <span><span class="co">#&gt;   per-curve slopes:</span></span>
 <span><span class="co">#&gt;    0%   10%   25%   50%   75%   90%  100% </span></span>
-<span><span class="co">#&gt; 1.087 1.104 1.127 1.138 1.222 1.258 1.284 </span></span>
+<span><span class="co">#&gt; 1.087 1.098 1.118 1.138 1.230 1.260 1.288 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Domain coverage loss after alignment (fraction of original range):</span></span>
-<span><span class="co">#&gt;    0%   10%   25%   50%   75%   90%  100% </span></span>
-<span><span class="co">#&gt; 0.000 0.000 0.000 0.020 0.050 0.058 0.100</span></span></code></pre></div>
+<span><span class="co">#&gt;     0%    10%    25%    50%    75%    90%   100% </span></span>
+<span><span class="co">#&gt; 0.0000 0.0000 0.0000 0.0200 0.0567 0.0640 0.1000</span></span></code></pre></div>
 <p>Key things to check in the summary:</p>
 <ul>
 <li>
@@ -1095,9 +1095,9 @@ knowledge.</li>
 <span><span class="va">reg_aff</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tidyfun.github.io/tf/reference/tf_register.html" class="external-link">tf_register</a></span><span class="op">(</span><span class="va">pinch_small</span>, method <span class="op">=</span> <span class="st">"affine"</span>, type <span class="op">=</span> <span class="st">"shift_scale"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Warning: <span style="color: #00BBBB;">ℹ</span> 48 evaluations were `NA`</span></span>
 <span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> Returning irregular <span style="color: #0000BB;">&lt;tfd&gt;</span>.</span></span>
-<span><span class="co">#&gt; Warning: <span style="color: #00BBBB;">ℹ</span> 43 evaluations were `NA`</span></span>
+<span><span class="co">#&gt; Warning: <span style="color: #00BBBB;">ℹ</span> 46 evaluations were `NA`</span></span>
 <span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> Returning irregular <span style="color: #0000BB;">&lt;tfd&gt;</span>.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 43 evaluations were `NA`</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 46 evaluations were `NA`</span></span>
 <span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> Returning irregular <span style="color: #0000BB;">&lt;tfd&gt;</span>.</span></span>
 <span><span class="va">inv_warp_aff</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tidyfun.github.io/tf/reference/tf_registration.html" class="external-link">tf_inv_warps</a></span><span class="op">(</span><span class="va">reg_aff</span><span class="op">)</span></span>
 <span></span>
@@ -1184,11 +1184,11 @@ producing <code>NA</code>s.</p>
 <span><span class="va">inv_warp_srvf</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tidyfun.github.io/tf/reference/tf_registration.html" class="external-link">tf_inv_warps</a></span><span class="op">(</span><span class="va">reg_srvf</span><span class="op">)</span></span>
 <span><span class="va">reg_cc_unpen</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tidyfun.github.io/tf/reference/tf_register.html" class="external-link">tf_register</a></span><span class="op">(</span><span class="va">pinch_small</span>, method <span class="op">=</span> <span class="st">"cc"</span>, max_iter <span class="op">=</span> <span class="fl">10</span>, nbasis <span class="op">=</span> <span class="fl">10</span>, crit <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Iterative registration stopped after 3 of 10 iterations: alignment worsened</span></span>
-<span><span class="co">#&gt; (objective 0.0569 &gt; 0.0541 against the current template).</span></span>
+<span><span class="co">#&gt; (objective 0.0605 &gt; 0.0574 against the current template).</span></span>
 <span><span class="va">inv_warp_cc_unpen</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tidyfun.github.io/tf/reference/tf_registration.html" class="external-link">tf_inv_warps</a></span><span class="op">(</span><span class="va">reg_cc_unpen</span><span class="op">)</span></span>
 <span><span class="va">reg_cc_pen</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tidyfun.github.io/tf/reference/tf_register.html" class="external-link">tf_register</a></span><span class="op">(</span><span class="va">pinch_small</span>, method <span class="op">=</span> <span class="st">"cc"</span>, lambda <span class="op">=</span> <span class="fl">1e-4</span>, max_iter <span class="op">=</span> <span class="fl">20</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Iterative registration stopped after 1 of 20 iterations: alignment worsened</span></span>
-<span><span class="co">#&gt; (objective 0.0871 &gt; 0.0549 against the current template).</span></span>
+<span><span class="co">#&gt; (objective 0.0877 &gt; 0.0551 against the current template).</span></span>
 <span><span class="va">inv_warp_cc_pen</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tidyfun.github.io/tf/reference/tf_registration.html" class="external-link">tf_inv_warps</a></span><span class="op">(</span><span class="va">reg_cc_pen</span><span class="op">)</span></span></code></pre></div>
 <p>SRVF and CC both use non-linear warps and tend to be able to align
 more complex phase variation than the <code>affine</code> method, but
@@ -1205,20 +1205,20 @@ quantitative diagnostics:</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; 10 curve(s) on [0, 0.3]</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Amplitude variance reduction: 98.7%</span></span>
+<span><span class="co">#&gt; Amplitude variance reduction: 98.6%</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Inverse warp deviations from identity (relative to domain length):</span></span>
 <span><span class="co">#&gt;     0%    10%    25%    50%    75%    90%   100% </span></span>
-<span><span class="co">#&gt; 0.1168 0.1443 0.1550 0.1629 0.1907 0.1965 0.1973 </span></span>
+<span><span class="co">#&gt; 0.1147 0.1384 0.1518 0.1623 0.1845 0.1925 0.1965 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Inverse warp slopes (1 = identity):</span></span>
-<span><span class="co">#&gt;   overall range: [0.268, 4.422]</span></span>
+<span><span class="co">#&gt;   overall range: [0.308, 3.757]</span></span>
 <span><span class="co">#&gt;   per-curve min slopes:</span></span>
 <span><span class="co">#&gt;    0%   10%   25%   50%   75%   90%  100% </span></span>
-<span><span class="co">#&gt; 0.268 0.340 0.356 0.428 0.454 0.463 0.477 </span></span>
+<span><span class="co">#&gt; 0.308 0.312 0.357 0.439 0.458 0.461 0.461 </span></span>
 <span><span class="co">#&gt;   per-curve max slopes:</span></span>
 <span><span class="co">#&gt;    0%   10%   25%   50%   75%   90%  100% </span></span>
-<span><span class="co">#&gt; 2.378 2.476 2.545 2.944 3.468 4.066 4.422</span></span>
+<span><span class="co">#&gt; 2.186 2.277 2.314 2.735 3.021 3.218 3.757</span></span>
 <span><span class="co"># ... ouch! max slope almost 100 and only 40% amplitude variance reduction ....</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">reg_srvf</span><span class="op">)</span></span>
@@ -1245,20 +1245,20 @@ quantitative diagnostics:</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; 10 curve(s) on [0, 0.3]</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Amplitude variance reduction: 95.3%</span></span>
+<span><span class="co">#&gt; Amplitude variance reduction: 95.2%</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Inverse warp deviations from identity (relative to domain length):</span></span>
 <span><span class="co">#&gt;     0%    10%    25%    50%    75%    90%   100% </span></span>
-<span><span class="co">#&gt; 0.1241 0.1299 0.1391 0.1603 0.1874 0.2102 0.2174 </span></span>
+<span><span class="co">#&gt; 0.1242 0.1303 0.1391 0.1602 0.1874 0.2102 0.2174 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Inverse warp slopes (1 = identity):</span></span>
 <span><span class="co">#&gt;   overall range: [0.322, 1.876]</span></span>
 <span><span class="co">#&gt;   per-curve min slopes:</span></span>
 <span><span class="co">#&gt;    0%   10%   25%   50%   75%   90%  100% </span></span>
-<span><span class="co">#&gt; 0.322 0.345 0.362 0.389 0.392 0.420 0.464 </span></span>
+<span><span class="co">#&gt; 0.322 0.345 0.362 0.389 0.393 0.421 0.466 </span></span>
 <span><span class="co">#&gt;   per-curve max slopes:</span></span>
 <span><span class="co">#&gt;    0%   10%   25%   50%   75%   90%  100% </span></span>
-<span><span class="co">#&gt; 1.653 1.656 1.689 1.774 1.830 1.854 1.876</span></span></code></pre></div>
+<span><span class="co">#&gt; 1.653 1.656 1.689 1.775 1.830 1.856 1.876</span></span></code></pre></div>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/layout.html" class="external-link">layout</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">12</span>, <span class="fl">4</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>cex.main <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>

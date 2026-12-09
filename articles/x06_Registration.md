@@ -464,9 +464,9 @@ x <- pinch[1:10]
 reg_aff <- tf_register(x, method = "affine", type = "shift_scale")
 #> Warning: ℹ 48 evaluations were `NA`
 #> ✖ Returning irregular <tfd>.
-#> Warning: ℹ 43 evaluations were `NA`
+#> Warning: ℹ 46 evaluations were `NA`
 #> ✖ Returning irregular <tfd>.
-#> ℹ 43 evaluations were `NA`
+#> ℹ 46 evaluations were `NA`
 #> ✖ Returning irregular <tfd>.
 
 # summary() gives a quick quantitative overview:
@@ -479,17 +479,17 @@ summary(reg_aff)
 #> 
 #> Inverse warp deviations from identity (relative to domain length):
 #>     0%    10%    25%    50%    75%    90%   100% 
-#> 0.0503 0.0999 0.1205 0.1458 0.1682 0.1803 0.2205 
+#> 0.0500 0.0978 0.1212 0.1460 0.1678 0.1788 0.2203 
 #> 
 #> Inverse warp slopes (1 = identity):
-#>   overall range: [1.087, 1.284]
+#>   overall range: [1.087, 1.288]
 #>   per-curve slopes:
 #>    0%   10%   25%   50%   75%   90%  100% 
-#> 1.087 1.104 1.127 1.138 1.222 1.258 1.284 
+#> 1.087 1.098 1.118 1.138 1.230 1.260 1.288 
 #> 
 #> Domain coverage loss after alignment (fraction of original range):
-#>    0%   10%   25%   50%   75%   90%  100% 
-#> 0.000 0.000 0.000 0.020 0.050 0.058 0.100
+#>     0%    10%    25%    50%    75%    90%   100% 
+#> 0.0000 0.0000 0.0000 0.0200 0.0567 0.0640 0.1000
 ```
 
 Key things to check in the summary:
@@ -797,9 +797,9 @@ pinch_small <- pinch[1:10]
 reg_aff <- tf_register(pinch_small, method = "affine", type = "shift_scale")
 #> Warning: ℹ 48 evaluations were `NA`
 #> ✖ Returning irregular <tfd>.
-#> Warning: ℹ 43 evaluations were `NA`
+#> Warning: ℹ 46 evaluations were `NA`
 #> ✖ Returning irregular <tfd>.
-#> ℹ 43 evaluations were `NA`
+#> ℹ 46 evaluations were `NA`
 #> ✖ Returning irregular <tfd>.
 inv_warp_aff <- tf_inv_warps(reg_aff)
 
@@ -893,11 +893,11 @@ reg_srvf <- tf_register(pinch_small, method = "srvf")
 inv_warp_srvf <- tf_inv_warps(reg_srvf)
 reg_cc_unpen <- tf_register(pinch_small, method = "cc", max_iter = 10, nbasis = 10, crit = 1)
 #> Iterative registration stopped after 3 of 10 iterations: alignment worsened
-#> (objective 0.0569 > 0.0541 against the current template).
+#> (objective 0.0605 > 0.0574 against the current template).
 inv_warp_cc_unpen <- tf_inv_warps(reg_cc_unpen)
 reg_cc_pen <- tf_register(pinch_small, method = "cc", lambda = 1e-4, max_iter = 20)
 #> Iterative registration stopped after 1 of 20 iterations: alignment worsened
-#> (objective 0.0871 > 0.0549 against the current template).
+#> (objective 0.0877 > 0.0551 against the current template).
 inv_warp_cc_pen <- tf_inv_warps(reg_cc_pen)
 ```
 
@@ -917,20 +917,20 @@ summary(reg_cc_unpen)
 #> 
 #> 10 curve(s) on [0, 0.3]
 #> 
-#> Amplitude variance reduction: 98.7%
+#> Amplitude variance reduction: 98.6%
 #> 
 #> Inverse warp deviations from identity (relative to domain length):
 #>     0%    10%    25%    50%    75%    90%   100% 
-#> 0.1168 0.1443 0.1550 0.1629 0.1907 0.1965 0.1973 
+#> 0.1147 0.1384 0.1518 0.1623 0.1845 0.1925 0.1965 
 #> 
 #> Inverse warp slopes (1 = identity):
-#>   overall range: [0.268, 4.422]
+#>   overall range: [0.308, 3.757]
 #>   per-curve min slopes:
 #>    0%   10%   25%   50%   75%   90%  100% 
-#> 0.268 0.340 0.356 0.428 0.454 0.463 0.477 
+#> 0.308 0.312 0.357 0.439 0.458 0.461 0.461 
 #>   per-curve max slopes:
 #>    0%   10%   25%   50%   75%   90%  100% 
-#> 2.378 2.476 2.545 2.944 3.468 4.066 4.422
+#> 2.186 2.277 2.314 2.735 3.021 3.218 3.757
 # ... ouch! max slope almost 100 and only 40% amplitude variance reduction ....
 
 summary(reg_srvf)
@@ -957,20 +957,20 @@ summary(reg_cc_pen)
 #> 
 #> 10 curve(s) on [0, 0.3]
 #> 
-#> Amplitude variance reduction: 95.3%
+#> Amplitude variance reduction: 95.2%
 #> 
 #> Inverse warp deviations from identity (relative to domain length):
 #>     0%    10%    25%    50%    75%    90%   100% 
-#> 0.1241 0.1299 0.1391 0.1603 0.1874 0.2102 0.2174 
+#> 0.1242 0.1303 0.1391 0.1602 0.1874 0.2102 0.2174 
 #> 
 #> Inverse warp slopes (1 = identity):
 #>   overall range: [0.322, 1.876]
 #>   per-curve min slopes:
 #>    0%   10%   25%   50%   75%   90%  100% 
-#> 0.322 0.345 0.362 0.389 0.392 0.420 0.464 
+#> 0.322 0.345 0.362 0.389 0.393 0.421 0.466 
 #>   per-curve max slopes:
 #>    0%   10%   25%   50%   75%   90%  100% 
-#> 1.653 1.656 1.689 1.774 1.830 1.854 1.876
+#> 1.653 1.656 1.689 1.775 1.830 1.856 1.876
 ```
 
 ``` r
